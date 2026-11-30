@@ -1,6 +1,30 @@
 local ok, plugin_config = pcall(require, 'gitsigns')
 if ok then
   plugin_config.setup {
+    on_attach = function(bufnr)  ---@diagnostic disable-line: unused-local
+      local function map(mode, l, r, opts)
+        opts = opts or {}
+        opts.buffer = bufnr
+        vim.keymap.set(mode, l, r, opts)
+      end
+
+      map('n', ']g', function()
+        if vim.wo.diff then
+          vim.cmd.normal { ']g', bang = true }
+        else
+          plugin_config.nav_hunk('next')
+        end
+      end, { desc = 'Jump to next git change' })
+
+      map('n', '[g', function()
+        if vim.wo.diff then
+          vim.cmd.normal { '[g', bang = true }
+        else
+          plugin_config.nav_hunk('prev')
+        end
+      end, { desc = 'Jump to previous git change' })
+    end
+
     -- on_attach = function(bufnr)
     --   local function map(mode, l, r, opts)
     --     opts = opts or {}
