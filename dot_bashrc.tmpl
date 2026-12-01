@@ -125,7 +125,8 @@ __shell_specific() {
     eval "$(atuin init --disable-ai --disable-up-arrow bash)"
     _atuin_initialized=1  # deliberately not exported
   fi
-  if [[ -z "$_atuin_initialized" ]] && ! typeset -f fzf-history-widget &>/dev/null; then
+  if [[ -z "$_atuin_initialized" ]] && ! typeset -f fzf-history-widget &>/dev/null &&
+        command -v fzf >/dev/null 2>&1; then
     type __fzf_history__ >/dev/null 2>&1 || eval "$(fzf --bash)"
   fi
 }
