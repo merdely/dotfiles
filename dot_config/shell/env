@@ -1,0 +1,3 @@
+# vim: set ft=bash :
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export ATUIN_HOME="$XDG_STATE_HOME/atuin"
