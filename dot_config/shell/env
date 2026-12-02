@@ -1,3 +1,6 @@
 # vim: set ft=bash :
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export ATUIN_CONFIG_DIR="$XDG_CONFIG_HOME/atuin"
 export ATUIN_HOME="$XDG_STATE_HOME/atuin"
