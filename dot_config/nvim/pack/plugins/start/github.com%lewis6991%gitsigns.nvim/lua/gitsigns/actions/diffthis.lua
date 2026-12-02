@@ -1,5 +1,6 @@
 local async = require('gitsigns.async')
 local config = require('gitsigns.config').config
+local DiffBuffers = require('gitsigns.diff_buffers')
 local manager = require('gitsigns.manager')
 local message = require('gitsigns.message')
 local util = require('gitsigns.util')
@@ -13,6 +14,43 @@ local throttle_async = require('gitsigns.debounce').throttle_async
 local api = vim.api
 
 local M = {}
+local pending_reads = {} --- @type table<string, Gitsigns.async.Event>
+
+--- @class (exact) Gitsigns.RevisionFormat
+--- @field buffer string Buffer 'fileformat' when the revision was read.
+--- @field text 'unix'|'dos' Line endings removed for display and restored for writes.
+
+--- Set the full revision text after it has been decoded to UTF-8.
+--- @param bufnr integer
+--- @param text string[]
+--- @param encoding string
+--- @param fileformat 'unix'|'dos' Line endings in the input text.
+local function set_revision_text(bufnr, text, encoding, fileformat)
+  vim.bo[bufnr].fileencoding = encoding
+
+  local lines
+  if fileformat == 'dos' then
+    lines = util.strip_cr(text, text[#text] ~= '')
+  else
+    lines = vim.deepcopy(text)
+  end
+
+  local utf8_bom = '\239\187\191'
+  local first_line = lines[1]
+  if first_line and vim.startswith(first_line, utf8_bom) then
+    vim.bo[bufnr].bomb = true
+    lines[1] = first_line:sub(#utf8_bom + 1)
+  else
+    vim.bo[bufnr].bomb = false
+  end
+
+  if lines[#lines] == '' then
+    lines[#lines] = nil
+  else
+    vim.bo[bufnr].eol = false
+  end
+  api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+end
 
 --- @param bufnr integer
 --- @param text string[]
@@ -34,6 +72,45 @@ local function read_revision(bufnr, text)
   if not ok then
     error(err)
   end
+end
+
+--- Set revision text, using the source encoding when it is known.
+--- @param bufnr integer
+--- @param text string[]
+--- @param bcache? Gitsigns.CacheEntry
+--- @param relpath? string
+--- @return 'unix'|'dos' text_format
+local function populate_revision(bufnr, text, bcache, relpath)
+  local bo = vim.bo[bufnr]
+  local modifiable = bo.modifiable
+  local same_file = bcache and relpath == bcache.git_obj.relpath
+  bo.modifiable = true
+  bo.fileformat = bcache and same_file and vim.bo[bcache.bufnr].fileformat
+    or (text[1] and text[1]:sub(-1) == '\r' and 'dos' or 'unix')
+
+  local text_format --- @type 'unix'|'dos'
+  if bcache then
+    -- Keep mixed endings and literal CR so editable index buffers can restore their bytes.
+    local dos = bo.fileformat == 'dos'
+      and util.is_dos(text)
+      and (not same_file or bcache:compare_fileformat(text) == 'dos')
+    text_format = dos and 'dos' or 'unix'
+    set_revision_text(bufnr, text, bcache.git_obj.encoding, text_format)
+  else
+    read_revision(bufnr, text)
+    text_format = bo.fileformat --[[@as 'unix'|'dos']]
+  end
+
+  bo.modifiable = modifiable
+  bo.modified = false
+  return text_format
+end
+
+--- @param name string
+--- @return integer?
+local function find_buffer(name)
+  -- bufnr() can interpret a name as a pattern when there is no exact match.
+  return util.bufexists(name) and vim.fn.bufnr(name) or nil
 end
 
 --- @async
@@ -69,26 +146,13 @@ local function bufread(repo, dbufnr, base, relpath, bufnr)
     end
   end
 
-  -- Match the source file's format before replacing text and restoring protection.
-  local modifiable = vim.bo[dbufnr].modifiable
-  vim.bo[dbufnr].modifiable = true
-  vim.bo[dbufnr].fileformat = bcache
-      and relpath == bcache.git_obj.relpath
-      and vim.bo[assert(bufnr)].fileformat
-    or (text[1] and text[1]:sub(-1) == '\r' and 'dos' or 'unix')
-
+  local text_format = populate_revision(dbufnr, text, bcache, relpath)
+  vim.b[dbufnr].gitsigns_revision_format = {
+    buffer = vim.bo[dbufnr].fileformat,
+    text = text_format,
+  }
   vim.bo[dbufnr].filetype = vim.filetype.match({ buf = dbufnr })
-
   Status.update(dbufnr, { head = base })
-
-  if bcache then
-    util.set_lines(dbufnr, 0, -1, text, bcache.git_obj.encoding)
-  else
-    read_revision(dbufnr, text)
-  end
-
-  vim.bo[dbufnr].modifiable = modifiable
-  vim.bo[dbufnr].modified = false
 
   -- TODO(lewis6991): make this blocking
   require('gitsigns.attach').attach({
@@ -113,10 +177,14 @@ local function bufwrite(bufnr, dbufnr, base)
     bufnr = dbufnr
   end
   local bcache = assert(cache[bufnr])
-  local contents, buftext = util.buf_lines(dbufnr, true)
+  local format = vim.b[dbufnr].gitsigns_revision_format --[[@as Gitsigns.RevisionFormat]]
+  -- An explicit format change uses Git's normal conversion rules when written.
+  local fileformat = format.buffer == vim.bo[dbufnr].fileformat and format.text or nil
+  local contents = util.buf_lines(dbufnr, true, fileformat)
   base = util.norm_base(base)
   bcache.git_obj:lock(function()
-    bcache.git_obj:stage_lines(contents)
+    bcache.git_obj:stage_lines(contents, fileformat == nil)
+    bcache.git_obj:refresh()
   end)
   async.schedule()
   if not api.nvim_buf_is_valid(bufnr) then
@@ -126,7 +194,8 @@ local function bufwrite(bufnr, dbufnr, base)
   -- If diff buffer base matches the git_obj revision then also update the
   -- signs.
   if base == bcache.git_obj.revision then
-    bcache.compare_text = buftext
+    -- Read the stored blob, since Git may have converted the written bytes.
+    bcache:invalidate(true)
     manager.update(bufnr)
   end
 end
@@ -147,33 +216,53 @@ function M.create_revision_buf(repo, base, relpath, bufnr)
   local name_base = base or (bufnr and assert(cache[bufnr]).git_obj.revision) or ':0'
   local bufname = ('gitsigns://%s//%s:%s'):format(repo.gitdir, name_base, relpath)
 
-  local exists = util.bufexists(bufname)
-  local dbuf = exists and vim.fn.bufnr(bufname) or api.nvim_create_buf(false, true)
-  local loaded = exists and api.nvim_buf_is_loaded(dbuf)
+  -- Neovim marks a new scratch buffer loaded before its Git read finishes.
+  while pending_reads[bufname] do
+    pending_reads[bufname]:wait()
+  end
 
   -- Editable index buffers already have a BufReadCmd to reload them.
-  if exists and (loaded or vim.bo[dbuf].buftype == 'acwrite') then
+  local dbuf = find_buffer(bufname)
+  local loaded = dbuf ~= nil and api.nvim_buf_is_loaded(dbuf)
+  if dbuf and (loaded or vim.bo[dbuf].buftype == 'acwrite') then
     return bufname, dbuf, false, loaded
   end
 
-  if not exists then
-    -- Reloads must preserve retention by a panel or unified view.
-    vim.bo[dbuf].bufhidden = 'wipe'
-    api.nvim_buf_set_name(dbuf, bufname)
-  end
-
-  -- An unloaded historical buffer needs its contents populated again.
-  local ok, err = pcall(bufread, repo, dbuf, base, relpath, bufnr)
+  local created = not dbuf
+  dbuf = dbuf or api.nvim_create_buf(false, true)
+  local ready = async.event()
+  pending_reads[bufname] = ready
+  local ok, err = pcall(function()
+    if created then
+      -- Reloads must preserve retention by a panel or unified view.
+      vim.bo[dbuf].bufhidden = 'wipe'
+      api.nvim_buf_set_name(dbuf, bufname)
+    end
+    bufread(repo, dbuf, base, relpath, bufnr)
+  end)
   if not ok then
     message.error(err --[[@as string]])
     async.schedule()
+  end
 
+  -- Let the first caller retain the finished buffer or discard its read.
+  vim.schedule(function()
+    pending_reads[bufname] = nil
+    ready:set()
+  end)
+
+  if not ok then
     -- A failed reload must not delete a buffer that already belonged to the user.
-    if exists then
-      vim.bo[dbuf].modifiable = false
-    else
-      api.nvim_buf_delete(dbuf, { force = true })
+    if api.nvim_buf_is_valid(dbuf) then
+      if created then
+        DiffBuffers.discard(dbuf, true)
+      else
+        vim.bo[dbuf].modifiable = false
+      end
     end
+    return
+  end
+  if not api.nvim_buf_is_loaded(dbuf) then
     return
   end
 
@@ -202,7 +291,59 @@ function M.create_revision_buf(repo, base, relpath, bufnr)
     vim.bo[dbuf].modifiable = false
   end
 
-  return bufname, dbuf, not exists, loaded
+  return bufname, dbuf, created, false
+end
+
+--- Open an immutable index snapshot for the diff panel.
+--- @async
+--- @param repo Gitsigns.Repo
+--- @param oid string
+--- @param relpath string
+--- @return integer? buf
+--- @return boolean? created
+--- @return boolean? loaded
+function M.create_snapshot_buf(repo, oid, relpath)
+  local name = ('gitsigns-blob://%s//%s:%s'):format(repo.gitdir, oid, relpath)
+  local buf = find_buffer(name)
+  if buf and api.nvim_buf_is_loaded(buf) then
+    return buf, false, true
+  end
+
+  -- Read before publishing a buffer. Another panel may finish the same read first.
+  local text, err = repo:get_show_text(oid)
+  async.schedule()
+  buf = find_buffer(name)
+  if buf and api.nvim_buf_is_loaded(buf) then
+    return buf, false, true
+  end
+  if err then
+    message.error(err)
+    return
+  end
+
+  local created = not buf
+  buf = buf or api.nvim_create_buf(false, true)
+  local ok, read_err = pcall(populate_revision, buf, text)
+  if not api.nvim_buf_is_valid(buf) then
+    return
+  end
+
+  local bo = vim.bo[buf]
+  bo.modifiable = false
+  if not ok then
+    DiffBuffers.discard(buf, created)
+    message.error(read_err --[[@as string]])
+    return
+  end
+
+  bo.buftype = 'nowrite'
+  if created then
+    bo.bufhidden = 'wipe'
+    api.nvim_buf_set_name(buf, name)
+  end
+  bo.filetype = vim.filetype.match({ buf = buf })
+  Status.update(buf, { head = oid })
+  return buf, created, false
 end
 
 --- @async
