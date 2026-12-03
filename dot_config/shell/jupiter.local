@@ -5,7 +5,6 @@
 
 alias fd=fdfind
 alias bat=batcat
-alias cat=batcat
 
 alias intel_gpu_top='sudo intel_gpu_top'
 alias itop='sudo /usr/bin/intel_gpu_top'
