@@ -1,0 +1,7 @@
+# vim: set ft=bash :
+# ~/.bash_profile
+# shellcheck disable=1090,1091
+#
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+[[ -f "$HOME"/.config/env ]] && . "$HOME"/.config/env
