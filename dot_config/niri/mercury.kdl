@@ -28,6 +28,7 @@ input {
 }
 
 spawn-sh-at-startup "kitty"
+spawn-sh-at-startup "gtk-launch librewolf.desktop"
 spawn-sh-at-startup "sleep 3 ; systemctl --user start llama-server.service"
 spawn-sh-at-startup "sleep 3 ; flatpak run --branch=stable --arch=x86_64 --command=ntfyDesktop --file-forwarding moe.emmaexe.ntfyDesktop"
 spawn-sh-at-startup "sleep 3 ; flatpak run --branch=stable --arch=x86_64 --command=syncthingtray io.github.martchus.syncthingtray --wait"
@@ -35,8 +36,8 @@ spawn-sh-at-startup "sleep 3 ; solaar -w hide"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m logseq"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m signal"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m -c dcal dev.duxlabs.calendar"
-spawn-sh-at-startup "sleep 4 ; gtk-launch librewolf.desktop"
 spawn-sh-at-startup "sleep 10 ; udiskie --no-menu-update-workaround --menu flat --no-file-manager --no-terminal --tray"
+spawn-sh-at-startup "sleep 10 ; niri msg action focus-workspace Main"
 
 binds {
 //     Mod+Shift+d  hotkey-overlay-title="Terminal File Manager"  { spawn-sh "$HOME/.config/niri/new_scratchpad termfm"; }
@@ -46,6 +47,12 @@ binds {
     Mod+Alt+Period      hotkey-overlay-title="Jupiter nvtop"    { spawn-sh "$HOME/.config/niri/scratchpad nvtop-jupiter"; }
     Mod+Semicolon       hotkey-overlay-title="Open RBW"         { spawn-sh "pgrep -u $LOGNAME -f -- '[r]ofi -markup-rows -dmenu -format' && pkill -u $LOGNAME -f -- '[r]ofi -markup-rows -dmenu -format' || rofi-rbw --use-notify-send"; }
     Mod+Ctrl+A          hotkey-overlay-title="Open Slack"       { spawn-sh "$HOME/.config/niri/scratchpad Slack com.slack.Slack"; }
+}
+
+// Startup Rules
+window-rule {
+    match app-id=r#"^(firefox|librewolf)"# at-startup=true
+    open-on-output "DP-1"
 }
 
 // Fix for nvidia card
