@@ -89,6 +89,13 @@ binds {
     Mod+Ctrl+Slash       hotkey-overlay-title="Gen Niri Help"     { spawn-sh "dms keybinds show niri | env PATH=$PATH:$HOME/.local/bin $HOME/.config/niri/gen_keymaps -d -f -o ~/Pictures/niri_help"; }
 }
 
+// Startup Rules
+window-rule {
+    match app-id=r#"^(Alacritty|com\.mitchellh\.ghostty|foot|kitty)$"# at-startup=true
+    open-on-workspace "Main"
+    open-maximized true
+}
+
 // Open many apps maximized
 window-rule {
     match app-id=r#"^code-oss|chromium|com\.notion\.app\.desktop\.notion|fr\.handbrake\.ghb|FreeTube|io\.github\.celluloid_player\.Celluloid|io\.github\.ungoogled_software\.ungoogled_chromium|gimp|labwc|LM Studio|obsidian|vlc|Tor Browser$"#
