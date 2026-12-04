@@ -20,6 +20,7 @@ spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m slack"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m com.onepassword.OnePassword"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m com.notion.app.desktop.notion"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m -c dcal dev.duxlabs.calendar"
+spawn-sh-at-startup "sleep 4 ; gtk-launch librewolf.desktop"
 
 binds {
 //     Mod+Shift+d  hotkey-overlay-title="Terminal File Manager"  { spawn-sh "$HOME/.config/niri/new_scratchpad termfm"; }
