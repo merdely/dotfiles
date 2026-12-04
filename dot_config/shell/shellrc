@@ -318,5 +318,7 @@ fi
 
 # shellcheck disable=1091
 [[ -e "$XDG_CONFIG_HOME"/shell/profile.local ]] && . "$XDG_CONFIG_HOME"/shell/profile.local
+# shellcheck disable=1091
+[[ -e "$HOME"/.profile.local ]] && . "$HOME"/.profile.local
 
 true
