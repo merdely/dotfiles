@@ -14,6 +14,10 @@ input {
     }
 }
 
+spawn-sh-at-startup "$HOME/.config/niri/scratchpad -m logseq"
+spawn-sh-at-startup "$HOME/.config/niri/scratchpad -m prospect-mail"
+spawn-sh-at-startup "$HOME/.config/niri/scratchpad -m slack"
+
 binds {
 //     Mod+Shift+d  hotkey-overlay-title="Terminal File Manager"  { spawn-sh "$HOME/.config/niri/new_scratchpad termfm"; }
     Mod+Semicolon       hotkey-overlay-title="Open rofi-1pass"   { spawn-sh "pgrep -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' && pkill -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' || rofi -modi 1pass:~/.local/bin/rofi-1pass -show 1pass >> /tmp/r 2>&1"; }
