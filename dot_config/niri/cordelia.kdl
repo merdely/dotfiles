@@ -23,8 +23,8 @@ spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m com.notion.app.d
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m -c dcal dev.duxlabs.calendar"
 spawn-sh-at-startup "sleep 3 ; solaar -w hide"
 spawn-sh-at-startup "sleep 3 ; udiskie --no-menu-update-workaround --menu flat --no-file-manager --no-terminal --tray"
-spawn-sh-at-startup "sleep 5 ; $HOME/.config/niri/scratchpad -m com.onepassword.OnePassword"
 spawn-sh-at-startup "sleep 5 ; niri msg action focus-workspace Main"
+spawn-sh-at-startup "sleep 10 ; $HOME/.config/niri/scratchpad -m com.onepassword.OnePassword"
 
 binds {
 //     Mod+Shift+d  hotkey-overlay-title="Terminal File Manager"  { spawn-sh "$HOME/.config/niri/new_scratchpad termfm"; }
