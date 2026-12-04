@@ -47,6 +47,9 @@ layout {
 // a = the app_id (niri msg windows)
 // b = the name of the launcher (ls /usr/share/applications)
 
+spawn-sh-at-startup "ydotool"
+spawn-sh-at-startup "sleep 3 ; /usr/bin/shelly-notifications"
+spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-sh-at-startup "systemctl --user start wl-clip-persist.service"
 
 binds {
