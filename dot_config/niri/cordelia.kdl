@@ -35,15 +35,17 @@ binds {
     Mod+Ctrl+Semicolon   hotkey-overlay-title="Open RBW"         { spawn-sh "pgrep -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' && pkill -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' || env PATH=$HOME/.local/bin:$PATH rofi-rbw --use-notify-send"; }
 }
 
+// Startup Rules
 window-rule {
-    match app-id=r#"^(firefox|librewolf)"# at-startup=true
-    open-on-output "HDMI-A-2"
+    match app-id=r#"^(Alacritty|com\.mitchellh\.ghostty|foot|kitty)$"# at-startup=true
+    open-on-workspace "Main"
+    open-maximized true
 }
 
-// window-rule {
-//     match app-id="prospect-mail"
-//     open-maximized true
-// }
+window-rule {
+    match app-id=r#"^(firefox|librewolf)"# at-startup=true
+    open-on-output "DP-7"
+}
 
 window-rule {
     match app-id="zoom"
@@ -58,14 +60,14 @@ window-rule {
 
 // Open scratchpad apps floating
 window-rule {
-    match app-id=r#"^(btop|htop|com.notion.app.desktop.notion|com.onepassword.OnePassword|prospect-mail)"#
+    match app-id=r#"^(btop|htop|com.notion.app.desktop.notion|com.onepassword.OnePassword|logseq|prospect-mail)"#
     open-maximized false
     open-floating true
 }
 
 // Start scratchpad apps in scratchpad workspace
 window-rule {
-    match app-id=r#"^(btop|htop|com.onepassword.OnePassword|prospect-mail)$"# at-startup=true
+    match app-id=r#"^(btop|htop|com.onepassword.OnePassword|logseq|prospect-mail)$"# at-startup=true
     open-on-workspace "🗒️"
     open-maximized true
     open-floating false
