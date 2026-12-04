@@ -15,6 +15,7 @@ input {
 }
 
 spawn-sh-at-startup "kitty"
+spawn-sh-at-startup "sleep 1 ; niri msg action focus-workspace Main"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m logseq"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m prospect-mail"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m slack"
