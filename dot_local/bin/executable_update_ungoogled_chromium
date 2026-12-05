@@ -118,14 +118,6 @@ if [[ ! -e $CHROMIUM_HOME/chrome || "$INSTALL" == true ]]; then
   sudo ln -s "$CHROMIUM_DIR" "$CHROMIUM_HOME"
   printf "."
   sudo rm -f /usr/bin/ungoogled-chromium
-  printf "."
-  sudo tee /usr/bin/ungoogled-chromium >/dev/null <<'EOF'
-#!/bin/sh
-CONF="${XDG_CONFIG_HOME:-$HOME/.config}/chromium-flags.conf"
-FLAGS=""
-[ -r "$CONF" ] && FLAGS=$(grep -v '^[[:space:]]*#' "$CONF")
-exec /opt/ungoogled-chromium/chrome $FLAGS "$@"
-EOF
   printf "\n"
 else
   CUR_VER=$($CHROMIUM_HOME/chrome --version | cut -d ' ' -f 2)
@@ -148,16 +140,16 @@ else
   sudo rm -f "$CHROMIUM_HOME"
   printf "."
   sudo ln -s "$CHROMIUM_DIR" "$CHROMIUM_HOME"
-  printf "."
-  if [[ ! -f /usr/bin/ungoogled-chromium || -L /usr/bin/ungoogled-chromium ]]; then
-    sudo rm -f /usr/bin/ungoogled-chromium
-    sudo tee /usr/bin/ungoogled-chromium >/dev/null <<'EOF'
+  printf "\n"
+fi
+if [[ ! -f /usr/bin/ungoogled-chromium || -L /usr/bin/ungoogled-chromium ]]; then
+  sudo rm -f /usr/bin/ungoogled-chromium
+  sudo tee /usr/bin/ungoogled-chromium >/dev/null <<'EOF'
 #!/bin/sh
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/chromium-flags.conf"
 FLAGS=""
 [ -r "$CONF" ] && FLAGS=$(grep -v '^[[:space:]]*#' "$CONF")
 exec /opt/ungoogled-chromium/chrome $FLAGS "$@"
 EOF
-  fi
-  printf "\n"
 fi
+sudo chmod 755 /usr/bin/ungoogled-chromium
