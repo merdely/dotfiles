@@ -141,9 +141,10 @@ end
 --- @param bufnr integer
 --- @param encode? boolean Use 'fileencoding' for the text, line endings and any BOM.
 --- @param fileformat? 'unix'|'dos' Override the buffer's line endings.
+--- @param empty_as_line? boolean Include the placeholder line to mark an untracked file.
 --- @return string[] UTF-8 by default; file-encoded bytes when encode is true.
 --- @return string[] utf8_text UTF-8 comparison text.
-function M.buf_lines(bufnr, encode, fileformat)
+function M.buf_lines(bufnr, encode, fileformat, empty_as_line)
   -- nvim_buf_get_lines strips carriage returns if fileformat==dos
   local buftext = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
 
@@ -155,7 +156,15 @@ function M.buf_lines(bufnr, encode, fileformat)
     end
   end
 
-  if vim.bo[bufnr].endofline then
+  local eol = vim.bo[bufnr].endofline
+  if eol and not empty_as_line and #buftext == 1 and buftext[1] == '' then
+    -- Neovim exposes a placeholder line for a zero-byte buffer.
+    eol = vim.api.nvim_buf_call(bufnr, function()
+      return vim.fn.wordcount().bytes > 0
+    end)
+  end
+
+  if eol then
     -- Add CR to the last line
     if dos then
       buftext[#buftext] = buftext[#buftext] .. '\r'
@@ -214,6 +223,20 @@ function M.buf_rename(bufnr, name)
   local old_name = vim.api.nvim_buf_get_name(bufnr)
   vim.api.nvim_buf_set_name(bufnr, name)
   delete_old_name_buffer(bufnr, old_name)
+end
+
+--- Open an existing named buffer without expanding its name.
+--- Preserve the alternate file unless the caller sets keepalt to false.
+--- @param bufnr integer
+--- @param open 'edit'|'split'|'vsplit'|'tabnew'|'diffsplit'
+--- @param mods? vim.api.keyset.cmd_mods
+function M.open_buf(bufnr, open, mods)
+  vim.cmd[open]({
+    vim.api.nvim_buf_get_name(bufnr),
+    -- Ex filename expansion can execute shell commands embedded in a filename.
+    magic = { file = false, bar = false },
+    mods = vim.tbl_extend('keep', mods or {}, { keepalt = true }),
+  })
 end
 
 --- @param events string[]

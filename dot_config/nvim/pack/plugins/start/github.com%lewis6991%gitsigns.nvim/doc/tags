@@ -43,6 +43,7 @@ gitsigns-config-word_diff	gitsigns.txt	/*gitsigns-config-word_diff*
 gitsigns-config-worktrees	gitsigns.txt	/*gitsigns-config-worktrees*
 gitsigns-events	gitsigns.txt	/*gitsigns-events*
 gitsigns-functions	gitsigns.txt	/*gitsigns-functions*
+gitsigns-git-filters	gitsigns.txt	/*gitsigns-git-filters*
 gitsigns-highlight-groups	gitsigns.txt	/*gitsigns-highlight-groups*
 gitsigns-mappings	gitsigns.txt	/*gitsigns-mappings*
 gitsigns-object	gitsigns.txt	/*gitsigns-object*
