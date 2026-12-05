@@ -84,7 +84,9 @@ binds {
     Mod+Shift+X          hotkey-overlay-title="Cam Viewer"        { spawn-sh "$HOME/.config/niri/scratchpad librewolf-frigate librewolf-grey.webapp-28caa658-314f-41ec-b22e-6ccdca2d6d15"; }
     Mod+Shift+Z          hotkey-overlay-title="Open Bitwarden"    { spawn-sh "$HOME/.config/niri/scratchpad bitwarden Bitwarden"; }
     Mod+T                hotkey-overlay-title="Open Terminal"     { spawn-sh "${TERMINAL:-kitty}"; }
-    XF86Tools            hotkey-overlay-title="Lock Screen"       { spawn-sh "dms ipc call lock lock && niri msg action power-off-monitors"; }
+    XF86Tools allow-when-locked=true hotkey-overlay-title="Lock Screen" { spawn-sh "dms ipc call lock lock && niri msg action power-off-monitors"; }
+    Mod+Alt+L allow-when-locked=true hotkey-overlay-title="Lock Screen" { spawn-sh "dms ipc call lock lock && niri msg action power-off-monitors"; }
+
     Mod+Slash            hotkey-overlay-title="Niri Help"         { spawn-sh "pgrep -u $LOGNAME -f '^((/usr(/local)?)?/bin/)?[i]mv(-wayland)? -w niri_help' && pkill -u $LOGNAME -f '^((/usr(/local)?)?/bin/)?[i]mv(-wayland)? -w niri_help' || imv -w niri_help -W '300' -H '300' -r -n keymap_super.svg ~/Pictures/niri_help/*.svg"; }
     Mod+Ctrl+Slash       hotkey-overlay-title="Gen Niri Help"     { spawn-sh "dms keybinds show niri | env PATH=$PATH:$HOME/.local/bin $HOME/.config/niri/gen_keymaps -d -f -o ~/Pictures/niri_help"; }
 }
