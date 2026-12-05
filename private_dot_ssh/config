@@ -33,8 +33,8 @@ Host code.erdely.in
   Port 2222
   HostKeyAlias code.erdely.in
   User git
-
 Host *
+  HostKeyAlgorithms ^ssh-mldsa44-ed25519@openssh.com
   AddKeysToAgent yes
   ForwardAgent yes
   EnableEscapeCommandline yes
