@@ -1,4 +1,4 @@
-local ok, plugin_config = pcall(require, 'gitsigns')
+local ok, plugin_config = pcall(require, 'config_gitsigns')
 if ok then
   plugin_config.setup {
     on_attach = function(bufnr)  ---@diagnostic disable-line: unused-local
