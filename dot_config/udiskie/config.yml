@@ -1,0 +1,54 @@
+program_options:
+  tray: true
+device_config:
+  - id_uuid: 04FA-AE67
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: 04FA-AE67
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: 2D65-1CA2
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: C787-D1A6
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: E743-50E0
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: 20EE-92F4
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: B40C-8AAF
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: 9A8C-0E3A
+    ignore:  true
+    automount: false
+    skip: true
+  - id_uuid: 3AB0-921B
+    ignore:  true
+    automount: false
+    skip: true
+  # Cordelia backup crypt partition
+  - id_uuid: 06267e6d-d749-48a0-9269-ce922a0d40da
+    ignore:  true
+    automount: false
+    skip: true
+  # Cordelia backup partition
+  - id_uuid: 27f25f3c-e046-4540-9eb5-810ec29df0b2
+    ignore:  true
+    automount: false
+    skip: true
+  - id_type: vfat
+    options: ["uid=1000", "gid=1000", "umask=077"]
+  - id_type: exfat
+    options: ["uid=1000", "gid=1000", "umask=077"]
+quickmenu_actions: all
