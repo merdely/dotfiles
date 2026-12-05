@@ -4,4 +4,4 @@
 #
 
 [[ -f ~/.bashrc ]] && . ~/.bashrc
-[[ -f "$HOME"/.config/env ]] && . "$HOME"/.config/env
+[[ -f "$HOME"/.config/shell/env ]] && . "$HOME"/.config/shell/env
