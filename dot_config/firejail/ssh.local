@@ -4,7 +4,9 @@
 # Or after editing, run: chezmoi re-add ~/.config/firejail/ssh.local
 
 noblacklist /etc/ssh/ssh_known_hosts
+
 noblacklist ${HOME}/.ssh/home_known_hosts
+whitelist ${HOME}/.ssh/home_known_hosts
 
 noblacklist ${RUNUSER}/ssh-ctl
 whitelist ${RUNUSER}/ssh-ctl
