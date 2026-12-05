@@ -80,7 +80,8 @@ binds {
     Mod+Ctrl+Comma       hotkey-overlay-title="System Monitor"    { spawn-sh "$HOME/.config/niri/scratchpad htop"; }
     Mod+Ctrl+Period      hotkey-overlay-title="GPU Monitor"       { spawn-sh "$HOME/.config/niri/scratchpad btop"; }
     Mod+Shift+Space hotkey-overlay-title="Clear Notifications"    { spawn-sh "dms ipc call notifications clearAll;dms ipc call notifications close"; }
-    Mod+Shift+W          hotkey-overlay-title="Open SMS"          { spawn-sh "$HOME/.config/niri/scratchpad org.kde.kdeconnect.sms"; }
+    // Mod+Shift+W          hotkey-overlay-title="Open SMS"          { spawn-sh "$HOME/.config/niri/scratchpad org.kde.kdeconnect.sms"; }
+    Mod+Shift+W          hotkey-overlay-title="Open SMS"          { spawn-sh "$HOME/.config/niri/scratchpad nectarlink"; }
     Mod+Shift+X          hotkey-overlay-title="Cam Viewer"        { spawn-sh "$HOME/.config/niri/scratchpad librewolf-frigate librewolf-grey.webapp-28caa658-314f-41ec-b22e-6ccdca2d6d15"; }
     Mod+Shift+Z          hotkey-overlay-title="Open Bitwarden"    { spawn-sh "$HOME/.config/niri/scratchpad bitwarden Bitwarden"; }
     Mod+T                hotkey-overlay-title="Open Terminal"     { spawn-sh "${TERMINAL:-kitty}"; }
@@ -165,12 +166,12 @@ window-rule {
 
 // Open scratchpad apps floating
 window-rule {
-    match app-id=r#"^Bitwarden|com\.logseq\.Logseq|logseq|Logseq|dev\.duxlabs\.(calendar|files)|org\.gnome\.Nautilus|org\.kde\.kdeconnect\.sms|org\.signal\.Signal|signal|com.slack.Slack|Slack|slack|btop|btop-.*|dgop|dgop-.*|htop|htop-.*|nvtop|nvtop-.*|term-scratchpad|termfm|pavucontrol|blueman-manager$"#
+    match app-id=r#"^Bitwarden|com\.logseq\.Logseq|logseq|Logseq|dev\.duxlabs\.(calendar|files)|nectarlink|org\.gnome\.Nautilus|org\.kde\.kdeconnect\.sms|org\.signal\.Signal|signal|com.slack.Slack|Slack|slack|btop|btop-.*|dgop|dgop-.*|htop|htop-.*|nvtop|nvtop-.*|term-scratchpad|termfm|pavucontrol|blueman-manager$"#
     open-maximized false
     open-floating true
 }
 window-rule {
-    match app-id=r#"^Bitwarden|com\.logseq\.Logseq|logseq|Logseq|dev\.duxlabs\.(calendar|files)|org\.kde\.kdeconnect\.sms|org\.signal\.Signal|signal|com.slack.Slack|Slack|slack|btop|btop-.*|dgop|dgop-.*|htop|htop-.*|nvtop|nvtop-.*|term-scratchpad|termfm|pavucontrol|blueman-manager$"# at-startup=true
+    match app-id=r#"^Bitwarden|com\.logseq\.Logseq|logseq|Logseq|dev\.duxlabs\.(calendar|files)|nectarlink|org\.kde\.kdeconnect\.sms|org\.signal\.Signal|signal|com.slack.Slack|Slack|slack|btop|btop-.*|dgop|dgop-.*|htop|htop-.*|nvtop|nvtop-.*|term-scratchpad|termfm|pavucontrol|blueman-manager$"# at-startup=true
     open-on-workspace "🗒️"
     open-maximized true
     open-floating false
