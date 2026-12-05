@@ -13,3 +13,7 @@ whitelist ${RUNUSER}/ssh-auth-sock
 
 noblacklist ${RUNUSER}/ssh-agent.socket
 whitelist ${RUNUSER}/ssh-agent.socket
+
+noblacklist ${HOME}/.cache/ansible/cp
+whitelist ${HOME}/.cache/ansible/cp
+
