@@ -35,7 +35,7 @@ Host code.erdely.in
   User git
 
 Host *
-  HostKeyAlgorithms ^ssh-mldsa44-ed25519@openssh.com
+  HostKeyAlgorithms ^ssh-mldsa44-ed25519
   AddKeysToAgent yes
   ForwardAgent yes
   EnableEscapeCommandline yes
