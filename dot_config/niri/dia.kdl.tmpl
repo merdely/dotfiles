@@ -30,6 +30,13 @@ spawn-sh-at-startup "kitty"
 spawn-sh-at-startup "sleep 3 ; solaar -w hide"
 spawn-sh-at-startup "sleep 3 ; udiskie --no-menu-update-workaround --menu flat --no-file-manager --no-terminal --tray"
 
+// Startup Rules
+window-rule {
+    match app-id=r#"^(Alacritty|com\.mitchellh\.ghostty|foot|kitty)$"# at-startup=true
+    open-on-workspace "Main"
+    open-maximized false
+}
+
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
