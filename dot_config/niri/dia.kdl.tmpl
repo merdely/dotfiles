@@ -26,6 +26,10 @@ binds {
 }
 {{ end -}}
 
+spawn-sh-at-startup "kitty"
+spawn-sh-at-startup "sleep 3 ; solaar -w hide"
+spawn-sh-at-startup "sleep 3 ; udiskie --no-menu-update-workaround --menu flat --no-file-manager --no-terminal --tray"
+
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
