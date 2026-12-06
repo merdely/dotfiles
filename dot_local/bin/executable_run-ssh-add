@@ -1,0 +1,63 @@
+#!/bin/sh
+
+## Add ssh keys to ssh agent in a specific order
+## ssh-mldsa44-ed25519 first, ssh-edcsa (p-384) second
+## Any custom keys defined in ~/.config/ssh-add-list
+## In ssh-add-list, keys are defined like:
+## CUSTOM_LIST="key1 /path/to/key2 key3.."
+
+STANDARD_KEYS="id_mldsa44_ed25519 id_ecdsa"
+
+usage() {
+  echo "usage: ${0##*/}"
+  echo
+  echo "Options:"
+  echo "  -h     : this help text"
+  echo "  -t     : test mode -- do not run ssh-add"
+  exit "${1:-0}"
+}
+
+RUN_SSH_ADD=true
+while getopts ":ht" opt; do
+  case $opt in
+    t) RUN_SSH_ADD=false ;;
+    h) usage ;;
+    :) echo "-$OPTARG requires an argument" ; exit 1 ;;
+    \?) echo "Unknown option: -$OPTARG" ; exit 1 ;;
+  esac
+done
+shift $(( OPTIND - 1 ))
+
+# Function to add keys to KEY_LIST and trim leading space
+add_key_to_list() {
+  [ -z "$1" ] && return 1
+  KEYFILE=$1
+  if [ "$(basename "$KEYFILE")" = "$KEYFILE" ]; then
+    KEYFILE="$HOME"/.ssh/"$KEYFILE"
+  fi
+  KEY_LIST="$KEY_LIST $KEYFILE"
+  KEY_LIST=${KEY_LIST# }
+}
+
+# Loop through standard key list
+unset KEY_LIST
+for key in $STANDARD_KEYS; do
+  add_key_to_list "$key"
+done
+
+# Read custom key list from ~/.config/ssh-add-list
+# shellcheck disable=1091
+[ -r "${XDG_CONFIG_HOME:="$HOME"/.config}"/ssh-add-list ] &&
+  . "${XDG_CONFIG_HOME:="$HOME"/.config}"/ssh-add-list
+if [ -n "$CUSTOM_LIST" ]; then
+  for key in $CUSTOM_LIST; do
+    add_key_to_list "$key"
+  done
+fi
+
+echo "Adding keys to agent: $KEY_LIST"
+# Do not run ssh-add in test mode (-t)
+if $RUN_SSH_ADD; then
+  # shellcheck disable=2086
+  ssh-add $KEY_LIST < /dev/null
+fi
