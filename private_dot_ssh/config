@@ -36,6 +36,8 @@ Host code.erdely.in
 
 Host *
   HostKeyAlgorithms ^ssh-mldsa44-ed25519
+  IdentityFile ~/.ssh/id_mldsa44_ed25519
+  IdentityFile ~/.ssh/id_ecdsa
   AddKeysToAgent yes
   ForwardAgent yes
   EnableEscapeCommandline yes
