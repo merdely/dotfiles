@@ -7,7 +7,7 @@
 progname=${0##*/}
 progname=${progname%.sh}
 default_hosts=(mercury earth jupiter)
-all_hosts=("${default_hosts[@]}" venus saturn uranus carme metis tarvos sinope neptune)
+all_hosts=("${default_hosts[@]}" venus saturn carme metis tarvos atlas ariel elara neso pluto ceres sedna eris neptune)
 
 usage() {
   echo "usage: $progname [Options] [host1..hostN]"
