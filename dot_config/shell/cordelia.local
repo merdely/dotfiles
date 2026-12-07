@@ -2,7 +2,8 @@
 alias claude="$HOME/.local/bin/agent -c"
 alias pi="$HOME/.local/bin/agent -p"
 alias opencode="$HOME/.local/bin/agent -o"
-. <(fzf --zsh)
+# use atuin
+# . <(fzf --zsh)
 
 export GIT_AUTHOR_EMAIL=michael.erdely@corellium.com
 export GIT_COMMITTER_EMAIL=michael.erdely@corellium.com
