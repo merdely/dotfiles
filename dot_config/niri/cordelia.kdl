@@ -53,6 +53,12 @@ window-rule {
     open-on-output "DP-7"
 }
 
+// Open maximized
+window-rule {
+    match app-id=r#"^(kitty-agent)$"#
+    open-maximized true
+}
+
 window-rule {
     match app-id="zoom"
     open-floating false
