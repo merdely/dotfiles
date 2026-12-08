@@ -67,7 +67,7 @@ window-rule {
 window-rule {
     match app-id="zoom" title="annotate_toolbar"
     match app-id="zoom" title="zoom"
-    match app-id="zoom" title="Meeting Security"
+    match app-id="zoom" title="Meeting security"
     match app-id="zoom" title="Start Zoom AI"
     open-floating true
     open-maximized false
