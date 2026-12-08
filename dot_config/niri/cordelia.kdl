@@ -65,6 +65,11 @@ window-rule {
 }
 
 window-rule {
+    match app-id="zoom" title="annotate_toolbar"
+    open-floating false
+}
+
+window-rule {
     match app-id="outlook-help"
     open-floating true
     // min-height 1148
