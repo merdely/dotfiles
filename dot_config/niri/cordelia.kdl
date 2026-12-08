@@ -77,6 +77,8 @@ window-rule {
 }
 window-rule {
     match app-id="zoom" title="Toolbar Menu"
+    open-floating true
+    open-maximized false
     default-column-width { fixed 500; }
     default-window-height { fixed 340; }
 }
