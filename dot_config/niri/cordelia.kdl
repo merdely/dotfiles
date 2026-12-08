@@ -66,6 +66,7 @@ window-rule {
 
 window-rule {
     match app-id="zoom" title="annotate_toolbar"
+    match app-id="zoom" title="zoom"
     open-floating true
     open-maximized false
     default-column-width { fixed 100; }
