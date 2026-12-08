@@ -67,6 +67,7 @@ window-rule {
 window-rule {
     match app-id="zoom" title="annotate_toolbar"
     match app-id="zoom" title="zoom"
+    match app-id="zoom" title="Meeting Security"
     open-floating true
     open-maximized false
     default-column-width { fixed 100; }
