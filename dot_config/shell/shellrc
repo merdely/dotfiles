@@ -148,7 +148,6 @@ alias vc='ssh ceres   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -
 alias vp='ssh pluto   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias ve='ssh earth   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias vre='ssh earth  sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote-apps'
-alias vio='ssh io     sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias vj='ssh jupiter sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias vm='ssh mercury sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 
