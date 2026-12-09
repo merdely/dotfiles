@@ -114,6 +114,7 @@ alias apkv='ANSIBLE_SSH_ARGS="-o GlobalKnownHostsFile=/dev/null -o UserKnownHost
 alias apk='ANSIBLE_SSH_ARGS="-o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" ansible-playbook'
 alias dos_rsync='rsync -rtcvP'
 alias which='command -v'
+alias u=umbriel
 
 # Docker
 alias sudocker='sudo su - -s /bin/bash docker -- '
