@@ -100,4 +100,4 @@ unset COMPOSE_FILE
 alias a_upg='repo-package --host earth,jupiter,tarvos,saturn,ceres,pluto,sedna --upgrade atuin'
 # shellcheck disable=2154
 alias a_rs='for h in earth jupiter tarvos saturn ceres pluto sedna; do ssh "$h" "~/.local/bin/atuin daemon restart"; done'
-alias c_upg='repo-package --host earth,jupiter,tarvos,io,saturn,ceres,pluto --upgrade chezmoi'
+alias c_upg='repo-package --host earth,jupiter,tarvos,saturn,ceres,pluto,sedna --upgrade chezmoi'
