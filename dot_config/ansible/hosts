@@ -13,6 +13,10 @@ atuin:
       atuin: $HOME/.local/bin/atuin
     saturn:
       atuin: $HOME/.local/bin/atuin
+    carme:
+    metis:
+    tarvos:
+      atuin: $HOME/.local/bin/atuin
     dia:
     cordelia:
     neptune:
@@ -20,10 +24,10 @@ atuin:
       atuin: $HOME/.local/bin/atuin
     ceres:
       atuin: $HOME/.local/bin/atuin
-    carme:
-    metis:
-    tarvos:
+    sedna:
       atuin: $HOME/.local/bin/atuin
+    eris:
+      atuin: /usr/local/bin/atuin
   vars:
     atuin: atuin
 
