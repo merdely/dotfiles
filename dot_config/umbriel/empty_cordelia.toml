@@ -26,22 +26,22 @@ match.is_focused = true
 
 [[scratchpad]]
 name = "1password"
-spawn_when_empty = "com.onepassword.OnePassword"
+spawn_when_empty = "gtk-launch com.onepassword.OnePassword"
 hide_when_empty = true
 
 [[window_rule]]
-match.app_id = "com.onepassword.OnePassword"
+match.app_id = "gtk-launch com.onepassword.OnePassword"
 default_scratchpad = "1password"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "notion"
-spawn_when_empty = "io.github.brunofin.Cohesion"
+spawn_when_empty = "gtk-launch io.github.brunofin.Cohesion"
 hide_when_empty = true
 
 [[window_rule]]
-match.app_id = "io.github.brunofin.Cohesion"
+match.app_id = "cohesion"
 default_scratchpad = "notion"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
