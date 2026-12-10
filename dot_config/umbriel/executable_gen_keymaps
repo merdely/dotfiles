@@ -9,7 +9,7 @@ of QMK-style keymap YAML files (keymap-drawer format), one per modifier
 combination.
 
 Usage:
-    gen_keymaps [config.toml] [-m {ctrl,shift,alt,super,win}] [-r] [-o OUTDIR] [-d] [-f] [-v]
+    gen_keymaps [config.toml] [-m {ctrl,shift,alt,super,win}] [-r] [-o OUTDIR] [-t TITLE] [-d] [-f] [-v]
     cat config.toml | gen_keymaps - [...]
 
     config.toml defaults to $XDG_CONFIG_HOME/umbriel/config.toml (usually
@@ -30,6 +30,8 @@ Usage:
     -d / --draw  Also render each keymap YAML to an SVG next to it, using the
                  'keymap' CLI from keymap-drawer (pip install keymap-drawer).
                  Skipped with a warning if that CLI isn't on PATH.
+    -t / --title Prefix for each drawing's heading, so it reads e.g.
+                 "Umbriel - Super:". Default: Umbriel. Pass -t '' to drop it.
     -f / --force Overwrite existing .yaml/.json/.svg output files. Without it,
                  the script bails before writing anything if a target exists.
     -v / --verbose Print warnings about binds that were skipped.
@@ -656,9 +658,11 @@ def modifier_positions(mods, right_side):
     return {MOD_POSITIONS[m][side]: m for m in mods}
 
 
-def render_keymap(mod_positions, bindings, fname):
+def render_keymap(mod_positions, bindings, fname, title_prefix=''):
     layer = fname.replace('keymap_', '').replace('-', '+').replace('.yaml', '').title()
-    lines = [LAYOUT_HEADER, DRAW_CONFIG_HEADER, "layers:", f"  {layer}:"]
+    if title_prefix:
+        layer = f"{title_prefix} - {layer}"   # drawn as e.g. "Umbriel - Super:"
+    lines = [LAYOUT_HEADER, DRAW_CONFIG_HEADER, "layers:", f"  {yaml_squote(layer)}:"]
     for row in TEMPLATE:
         cells = []
         for key_name in row:
@@ -720,6 +724,9 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true", help="Print warnings")
     ap.add_argument("-d", "--draw", action="store_true",
                     help="Also render each keymap YAML to SVG with keymap-drawer")
+    ap.add_argument("-t", "--title", default="Umbriel",
+                    help="Prefix for each drawing's heading, e.g. 'Umbriel - Super:' "
+                         "(default: Umbriel; pass '' for just 'Super:')")
     ap.add_argument("-f", "--force", action="store_true",
                     help="Overwrite existing output files instead of erroring out")
     args = ap.parse_args()
@@ -753,7 +760,7 @@ def main():
     for mods, bindings in sorted(combos.items(),
                                  key=lambda kv: (len(kv[0]), combo_order(kv[0], mod_target))):
         fname = combo_filename(mods, mod_target)
-        content = render_keymap(modifier_positions(mods, args.right), bindings, fname)
+        content = render_keymap(modifier_positions(mods, args.right), bindings, fname, args.title)
         to_write.append((args.outdir / fname, content))
 
     target_paths = [args.outdir / PHYSICAL_LAYOUT_FILENAME] + [p for p, _ in to_write]
