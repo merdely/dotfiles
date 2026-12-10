@@ -1,0 +1,684 @@
+# vim: ft=toml :
+# Umbriel custom settings
+
+[general]
+show_cheatsheet = false
+
+[input.focus]
+follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+hover_raises = false # Hover focuses only; clicks and keybinds raise.
+hover_raise_delay_ms = 500 # Focus immediately, raise after staying over a window for 500 ms.
+refocus_raises = false # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
+
+[input.touch]
+enabled = true
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+
+[keybinds]
+
+# Scratchpads
+"Mod+Shift+A" = "spawn umbriel msg scratchpad-toggle signal"
+"Mod+Shift+W" = "spawn umbriel msg scratchpad-toggle sms"
+"Mod+Shift+Q" = "spawn umbriel msg scratchpad-toggle logseq"
+"Mod+Shift+Z" = "spawn umbriel msg scratchpad-toggle bitwarden"
+"Mod+Shift+X" = "spawn umbriel msg scratchpad-toggle cameras"
+"Mod+Shift+C" = "spawn umbriel msg scratchpad-toggle calculator"
+"Mod+Shift+Backslash" = "spawn umbriel msg scratchpad-toggle term-agent"
+"Mod+Shift+M" = "spawn umbriel msg scratchpad-toggle btop"
+"Mod+Ctrl+M" = "spawn umbriel msg scratchpad-toggle media"
+"Mod+Ctrl+Slash" = "spawn env PATH=$PATH:$HOME/.local/bin ~/.config/umbriel/gen_keymaps -d -f -o ~/Pictures/umbriel_help"
+"Mod+Ctrl+Shift+Slash" = "spawn umbriel msg scratchpad-toggle niri_help"
+"Mod+Shift+Slash" = "spawn umbriel msg scratchpad-toggle help"
+"Mod+Shift+Comma" = "spawn umbriel msg scratchpad-toggle htop"
+"Mod+Shift+Period" = "spawn umbriel msg scratchpad-toggle nvtop"
+"Mod+Shift+Return" = "spawn umbriel msg scratchpad-toggle term"
+"Mod+Shift+BracketLeft" = "spawn umbriel msg scratchpad-toggle termfm"
+"Mod+Shift+BracketRight" = "spawn umbriel msg scratchpad-toggle guifm"
+"Mod+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' && pkill -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' || rofi-rbw --use-notify-send\""
+
+# My Additions
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+Space" = "spawn dms ipc call spotlight toggle"
+# "Mod+Shift+Slash" = "cheatsheet-toggle"
+"Mod+Slash" = "cheatsheet-toggle"
+"Mod+Shift+E" = "session-quit"
+"Mod+Shift+P" = "dpms-off"
+"Mod+Apostrophe" = "spawn dms ipc call inhibit toggle"
+"Mod+Tab" = { action = "overview-toggle spread", repeat = false }
+# "Alt+Tab" = "spawn noctalia msg window-switcher"
+# "Alt+Shift+Tab" = "spawn noctalia msg window-switcher reverse"
+"Mod+X" = "spawn dms ipc call powermenu toggle"
+"Ctrl+Alt+Delete" = "spawn dms ipc call powermenu toggle"
+"Mod+V" = "spawn dms ipc call clipboard toggle"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+N" = "spawn dms ipc call notepad toggle"
+"Mod+Shift+S" = "spawn dms screenshot"
+"Print" = "spawn dms screenshot"
+"Mod+N" = "spawn dms ipc call notifications toggle"
+"Mod+Shift+Space" = "spawn dms ipc call notifications clearAll ; dms ipc call notifications close"
+# "Mod+Shift+C" = "spawn galculator"
+"Mod+C" = "window-center"
+"Mod+Ctrl+C" = "spawn umbriel msg window-set-primary-extent 0.9; umbriel msg window-set-secondary-extent 0.9; sleep .1; umbriel msg window-center"  # label: center window
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Ctrl+Shift+H" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+J" = "column-move-to-output-down"
+"Mod+Ctrl+Shift+K" = "column-move-to-output-up"
+"Mod+Ctrl+Shift+L" = "column-move-to-output-right"
+"Mod+Ctrl+Alt+Shift+H" = "window-focus-or-output-left"
+"Mod+Ctrl+Alt+Shift+L" = "window-focus-or-output-right"
+"XF86Tools" = { action = "spawn dms ipc call lock ; umbriel msg dpms-off", allow_when_locked=true }
+"Mod+Alt+L" = { action = "spawn dms ipc call lock", allow_when_locked=true }
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+I" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+Shift+I" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Ctrl+I" = "window-move-to-workspace-previous"
+"Mod+Ctrl+U" = "window-move-to-workspace-next"
+"Mod+Comma" = "spawn dms ipc call settings focusOrToggle"
+
+# Applications and session
+# "Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+# "Mod+Escape" = "session-quit"
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Media, volume and brightness keys from any input device, routed through the
+# Noctalia shell so its OSDs show. Safe while the session is locked.
+# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+"XF86AudioRaiseVolume" = { action = "spawn dms ipc call audio increment 3", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn dms ipc call audio decrement 3", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn dms ipc call audio mute", allow_when_locked = true, repeat = false }
+"Shift+XF86AudioRaiseVolume" = { action = "spawn dms ipc call mic increment 3", allow_when_locked = true }
+"Shift+XF86AudioLowerVolume" = { action = "spawn dms ipc call mic decrement 3", allow_when_locked = true }
+"Shift+XF86AudioMute" = { action = "spawn dms ipc call mic mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn dms ipc call mpris next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn dms ipc call mpris previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn dms ipc call brightness increment 5", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn dms ipc call brightness decrement 5", allow_when_locked = true }
+
+# Focus and movement
+# "Mod+Left" = "window-focus-left"
+# "Mod+Down" = "window-focus-down"
+# "Mod+Up" = "window-focus-up"
+# "Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+# "Mod+Shift+Left" = "column-move-left"
+# "Mod+Shift+Down" = "window-move-down"
+# "Mod+Shift+Up" = "window-move-up"
+# "Mod+Shift+Right" = "column-move-right"
+
+# Window state and layout
+"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+# "Mod+Ctrl+Comma" = "window-consume-from-left"
+# "Mod+Ctrl+Period" = "window-consume-from-right"
+# Needs layout.mode = "dwindle".
+# "Mod+Alt+T" = "layout-toggle-split"
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+"Mod+Ctrl+Shift+WheelLeft"  = { action = "window-move-or-output-left", cooldown_ms = 300 }
+"Mod+Ctrl+Shift+WheelRight" = { action = "window-move-or-output-right", cooldown_ms = 300 }
+"Mod+Ctrl+Shift+WheelDown"  = { action = "window-move-or-output-left", cooldown_ms = 300 }
+"Mod+Ctrl+Shift+WheelUp"    = { action = "window-move-or-output-right", cooldown_ms = 300 }
+# Magnify the output under the pointer, following it.
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+# Optional live window overview, independent of the workspace overview.
+# "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+
+# Workspaces
+# Default binds use positional `--index` slots on the current output (for dynamic workspaces).
+# For global named workspaces (e.g. `workspaces = ["1", "2"]` or `[[workspace]]`), drop `--index`:
+#   "Mod+1" = "workspace-switch 1"            # jump to named workspace "1" on whichever output holds it
+#   "Mod+1" = "workspace-switch 1 --create"   # or create "1" on demand if not declared
+#   "Mod+Ctrl+1" = "workspace-switch 1 --pull" # move "1" onto this output, wherever it is
+# Move the whole workspace, retaining its name, layout, and windows.
+# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
+# Return a moved workspace (or all moved workspaces) to its home output.
+# "Mod+Ctrl+H" = "workspace-return-home"
+# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
+# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
+# "Mod+Ctrl+3" = "workspace-swap --index 3"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+[layout]
+# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+extent_presets = [0.333, 0.5, 0.667]
+
+# What a tiled or stacking window's own maximize button does: "column" uses
+# normal layout maximize; "edges" fills the usable area without struts, gaps,
+# or borders. The window-toggle-maximize action is unaffected.
+# client_maximize = "column"
+
+[layout.stacking]
+# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+# What each drop zone does with a window dropped on it: "region" puts it in the zone's
+# half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
+# The keys are the region names window-set-region uses.
+# [layout.stacking.drop_zone_actions]
+# top = "maximize"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+# Center the window picked in the overview, as column-center would.
+# center_on_overview_select = true
+
+# A tab group shows one window at a time below a bar of titles, and stacks and
+# resizes like any row of its column. Mod+W tabs the focused window with the
+# windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
+# window into one. Click, scroll, or drag a title to switch, reorder, or pull it
+# out.
+# [layout.tabs]
+# default_display = "normal"
+# new_tab_position = "after_active"
+# middle_click_closes = true
+#
+# [appearance.tab_bar]
+# style = "titles"         # "indicator" draws thin slots without titles
+# height = 24
+# gap = -1                 # space between bar and window; -1 follows layout.gap
+# font = "sans 10"
+# visible = true           # false hides every bar; tabs keep working
+# hide_when_single = false
+# max_tabs = 6            # show at most 6 slots; more tabs scroll
+# overflow = "scroll"      # or "shrink" to fit every tab
+
+# ==============================================================================
+# Window rules
+# Rules combine in order, with later values overriding earlier ones.
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+# Keep the selected border effect on an audio player even without focus.
+# [[window_rule]]
+# match.app_id = "^io[.]github[.]nokse22[.]high-tide$"
+# border_effect_unfocused = true
+
+# [effects.preset.glass]
+# kind = "backdrop"
+# shader = "glass.glsl"
+# [[window_rule]]
+# backdrop_effect = "glass" # "off" restores the configured native blur.
+
+# Blur windows over the cached wallpaper blur. Set blur_optimized = false to
+# include overlapping windows behind them, at a GPU cost on every frame that
+# moves anything behind them.
+[[window_rule]]
+blur = true
+
+# Ignore client blur requests for one application and its popups.
+# [[window_rule]]
+# match.app_id = "^org[.]gnome[.]Nautilus$"
+# blur_client_requests = false
+
+[[window_rule]]
+match.at_startup = true
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.app_id = "^org[.]kde[.]ksshaskpass$"
+default_focused = true
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(dev[.]duxlabs[.]shell|com[.]danklinux[.]dms)$"
+default_floating = true
+opacity = 1.0
+
+[[window_rule]]
+match.app_id="^virt-manager$"
+default_maximize = true
+
+[[window_rule]]
+match.app_id="^virt-manager$"
+match.title="^Virtual Machine Manager$"
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^(librewolf|firefox)"
+match.at_startup = true
+default_output = "DP-1"
+
+[[window_rule]]
+match.app_id = "^(librewolf|firefox|code-oss|chromium|com[.]notion[.]app[.]desktop[.]notion|fr[.]handbrake[.]ghb|FreeTube|io[.]github[.]celluloid_player[.]Celluloid|io[.]github[.]ungoogled_software[.]ungoogled_chromium|gimp|labwc|LM Studio|obsidian|vlc|Tor Browser)"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|foot|kitty)"
+match.at_startup = true
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
+# [[window_rule]]
+# match.app_id = "^steam_app_.*$"
+# confine_pointer = true
+
+# Scroll more slowly on the touchpad in one application.
+# [[window_rule]]
+# match.app_id = "^chromium$"
+# touchpad_scroll_factor = 0.5
+
+# Show title bars only when the window's workspace uses the stacking layout.
+# Keep [appearance.title_bar] mode = "off" for other layouts.
+# [[window_rule]]
+# match.layout = "stacking"
+# title_bar = "on"
+
+# Keep compositor shortcuts available while a virtual machine window is focused.
+# [[window_rule]]
+# match.app_id = "^virt-manager$"
+# allow_shortcuts_inhibit = false
+
+# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
+# [[window_rule]]
+# match.app_id = "^obs$"
+# background_render = true
+
+# Keep matching windows visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
+# [[window_rule]]
+# match.app_id = "^private-app$"
+# block_capture = true
+
+# Keep one application's modal dialogs as ordinary windows.
+# [[window_rule]]
+# match.app_id = "^gimp"
+# match.is_dialog = true
+# attach_to_parent = false
+
+# Size a window differently on each monitor. match.output accepts a connector
+# name ("HDMI-A-1") or a monitor descriptor as `umbriel outputs` prints it.
+# [[window_rule]]
+# match.app_id = "^obsidian$"
+# match.output = "AU Optronics"
+# default_scrolling_extent = 1
+
+# Named scratchpads can launch an application when toggled while empty.
+# [[scratchpad]]
+# name = "music"
+# spawn_when_empty = "spotify"
+# Hide the scratchpad when its last window closes, so the next toggle relaunches.
+# hide_when_empty = true
+# Preserve each window's current size proportions when moving between monitors.
+# proportional_size = true
+# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
+# modal = false
+# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
+# sticky = true
+# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
+# layout.mode = "dwindle"
+
+[[scratchpad]]
+name = "signal"
+spawn_when_empty = "signal-desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "signal"
+default_scratchpad = "signal"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+match.is_focused = true
+# dim_behind = 0.0
+# blur = false
+
+[[scratchpad]]
+name = "logseq"
+spawn_when_empty = "logseq"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "logseq"
+default_scratchpad = "logseq"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "bitwarden"
+spawn_when_empty = "bitwarden-desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "Bitwarden"
+default_scratchpad = "bitwarden"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "sms"
+spawn_when_empty = "nectarlink-desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "nectarlink"
+default_scratchpad = "sms"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "media"
+spawn_when_empty = "gtk-launch librewolf-media.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "librewolf-media"
+default_scratchpad = "media"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "help"
+spawn_when_empty = "imv -w umbriel_help -f -r -n keymap_super.svg ~/Pictures/umbriel_help/*.svg"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "umbriel_help"
+default_scratchpad = "help"
+default_floating = true
+default_floating_size = { width = 1.00, height = 1.00 }
+
+[[scratchpad]]
+name = "niri_help"
+spawn_when_empty = "imv -w niri_help -f -r -n keymap_super.svg ~/Pictures/niri_help/*.svg"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "niri_help"
+default_scratchpad = "niri_help"
+default_floating = true
+default_floating_size = { width = 1.00, height = 1.00 }
+
+[[scratchpad]]
+name = "cameras"
+spawn_when_empty = "gtk-launch librewolf-frigate.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "librewolf-grey.webapp-.*"
+default_scratchpad = "cameras"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "term-agent"
+spawn_when_empty = "gtk-launch term-agent.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "term-agent"
+default_scratchpad = "term-agent"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "gtk-launch term-scratchpad.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "term-scratchpad"
+default_scratchpad = "term"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "htop"
+spawn_when_empty = "gtk-launch htop.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "htop"
+default_scratchpad = "htop"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "btop"
+spawn_when_empty = "gtk-launch btop.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "btop"
+default_scratchpad = "btop"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "nvtop"
+spawn_when_empty = "gtk-launch nvtop.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "nvtop"
+default_scratchpad = "nvtop"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "termfm"
+spawn_when_empty = "gtk-launch termfm.desktop"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "termfm"
+default_scratchpad = "termfm"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "guifm"
+spawn_when_empty = "dfiles"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^(dev[.]noctalia[.]luciole|dev[.].duxlabs[.]dfiles)$"
+default_scratchpad = "guifm"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "calculator"
+spawn_when_empty = "galculator"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^galculator$"
+default_scratchpad = "calculator"
+default_floating = true
+
+# [[window_rule]]
+# match.app_id = "^spotify$"
+# default_scratchpad = "music"
+
+# Keep Firefox's fullscreen video inside its tile or floating window.
+# [[window_rule]]
+# match.app_id = "^firefox$"
+# windowed_fullscreen = true
+
+# Give scratchpad windows their own border colors.
+# [[window_rule]]
+# match.is_scratchpad = true
+# border_color_focused = "#E5C07BFF"
+# border_color_unfocused = "#5C4A2AFF"
+
+# Hide enabled title bars only while a window is maximized to edges.
+# [[window_rule]]
+# match.is_maximized_to_edges = true
+# title_bar = "off"
+
+# Frame the window being screencast; viewers never see the frame.
+# [[window_rule]]
+# match.is_cast_target = true
+# border_color_focused = "#40C057FF"
+# border_color_unfocused = "#40C057FF"
+
+# Leave an application that draws its own corners and shadow undecorated.
+# [[window_rule]]
+# match.app_id = "^org[.]gnome[.]TextEditor$"
+# border_width = 0
+# corner_radius = 0
+# shadow = false
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# ==============================================================================
+# Overview
+# Built-in overview and animation values are used. The top-left hot corner opens
+# the overview after a short delay.
+# Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
+# Spread: https://docs.noctalia.dev/umbriel/spread-overview/
+# Animation: https://docs.noctalia.dev/umbriel/animation/
+#
+# [overview]
+# titles = true # Window title along the bottom of each card.
+# close_buttons = true # Close button on each card.
+#
+# Optional window overview preferences. all_outputs = true gathers windows on
+# the invoking screen; false keeps each monitor's windows on their own screen.
+# [overview.spread]
+# all_workspaces = true
+# all_outputs = true
+#
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# Window-rule opacity and blur fade on focus changes by default. Disable this
+# independently of border fades, or choose its own duration and curve.
+# [animation.windows_opacity]
+# enabled = true
+# curve = "spring:1,900"
+# duration_ms = 250 # For non-spring curves; a spring sets its own length.
+
+# A minimizing floating window fades out while it shrinks toward the bottom
+# center of its output; a restore plays the same timeline back.
+# [animation.windows_minimize]
+# enabled = true
+# curve = "spring:1,1200"
+# scale = 0.5 # 1.0 fades without shrinking.
+
+# Optional live workspace reveal (see docs/user/animation.md).
+# Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
+# [animation.workspaces]
+# style = "reveal"          # Default: "slide"
+# effect = "workspace_wipe"
+# duration_ms = 300
+# curve = "easeout"
+
+# Shade over a window while a modal dialog is attached to it.
+# [animation.dialogs]
+# dim = 0.3
+
+# Darken unfocused windows. For translucent unfocused windows, use a window rule
+# with match.is_focused = false and opacity instead.
+# [animation.dim_unfocused]
+# dim = 0.2
+
+# Darken the output below a launcher while it is visible:
+# [[layer_rule]]
+# match.namespace = "^vicinae$"
+# dim_behind = 0.5
+# Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
+
+# Keep notifications visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
+# [[layer_rule]]
+# match.namespace = "^noctalia-notification$"
+# block_capture = true
