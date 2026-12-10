@@ -291,7 +291,7 @@ hide_when_empty = true
 match.app_id = "umbriel_help"
 default_scratchpad = "help"
 default_floating = true
-# default_floating_size = { width = 1.00, height = 1.00 }
+default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "niri_help"
