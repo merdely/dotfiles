@@ -761,6 +761,16 @@ default_scratchpad = "guifm"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
 
+[[scratchpad]]
+name = "calculator"
+spawn_when_empty = "galculator"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^galculator$"
+default_scratchpad = "calculator"
+default_floating = true
+
 # [[window_rule]]
 # match.app_id = "^spotify$"
 # default_scratchpad = "music"
