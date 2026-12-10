@@ -42,12 +42,18 @@ Labels:
         "Mod+T" = { action = "spawn kitty", repeat = false }  # label: Terminal
 
     An empty "# label:" hides that bind from the drawings.
+
+    Spawned commands are understood for both shells: Noctalia
+    ("noctalia msg ...") and DankMaterialShell ("dms ipc call ...",
+    "dms screenshot"), as well as "umbriel msg ...", env/bash -c wrappers
+    and pgrep/pkill toggle chains.
 """
 
 import argparse
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -377,12 +383,42 @@ ACTION_NAMES = {
     'session-quit': 'quit',
     'shortcuts-inhibit-toggle': 'toggle shortcuts inhibit',
     'layout-toggle-split': 'toggle split',
+    'window-move-or-output-left': 'move win/output left',
+    'window-move-or-output-right': 'move win/output right',
 }
 
 # Noctalia panel names -> nicer labels
 PANEL_NAMES = {
     'session': 'session menu',
 }
+
+# DMS IPC targets ("dms ipc call TARGET METHOD ...") -> nicer labels
+DMS_TARGETS = {
+    'spotlight': 'launcher',
+    'spotlight-bar': 'spotlight bar',
+    'inhibit': 'idle inhibit',
+    'powermenu': 'power menu',
+    'processlist': 'task manager',
+    'notifications': 'notifications',
+    'notepad': 'notepad',
+    'clipboard': 'clipboard',
+    'settings': 'settings',
+    'lock': 'lock screen',
+    'audio': 'volume',
+    'mic': 'mic',
+    'mpris': 'media',
+    'brightness': 'brightness',
+    'dash': 'dashboard',
+    'window-rules': 'window rules',
+    'outputs': 'displays',
+}
+
+# DMS IPC methods that just open/close something add nothing to the label.
+DMS_SILENT_METHODS = {'toggle', 'focusortoggle', 'open', 'show', 'lock'}
+
+# Helpers in a command chain that never say what the bind is for
+# (e.g. "pgrep x && pkill x || x" toggles).
+CHAIN_NOISE = {'pgrep', 'pkill', 'sleep', 'true', 'notify-send'}
 
 
 def _fmt_fraction(arg):
@@ -409,30 +445,122 @@ def _generic_compositor_label(name):
     return label
 
 
-def action_label(action):
-    action = action.strip()
-    if not action:
-        return ''
+def _split_commands(cmd):
+    """Split a shell command line into a list of word lists at ; && || |."""
+    try:
+        lex = shlex.shlex(cmd, posix=True, punctuation_chars=';&|')
+        lex.whitespace_split = True
+        toks = list(lex)
+    except ValueError:
+        toks = cmd.split()
+    cmds, cur = [], []
+    for t in toks:
+        if t and set(t) <= set(';&|'):
+            if cur:
+                cmds.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    if cur:
+        cmds.append(cur)
+    return cmds
 
-    if action.startswith('spawn '):
-        cmd = action[len('spawn '):].strip()
-        cmd = cmd.split(';')[0].strip()
-        m = re.match(r'^umbriel msg scratchpad-toggle (\S+)$', cmd)
-        if m:
-            return m.group(1)
-        m = re.match(r'^noctalia msg panel-toggle (?:\S+/)?([^/\s:]+)(?::\S+)?$', cmd)
+
+def _strip_env(words):
+    """Drop a leading 'env' and VAR=value assignments."""
+    if words and Path(words[0]).name == 'env':
+        words = words[1:]
+    while words and re.match(r'^[A-Za-z_][A-Za-z0-9_]*=', words[0]):
+        words = words[1:]
+    return words
+
+
+def _meaningful_commands(cmd):
+    out = []
+    for words in _split_commands(cmd):
+        words = _strip_env(words)
+        if not words:
+            continue
+        prog = Path(words[0]).name
+        if prog in ('sh', 'bash', 'zsh', 'dash') and '-c' in words:
+            i = words.index('-c')
+            if i + 1 < len(words):
+                out.extend(_meaningful_commands(words[i + 1]))
+            continue
+        if prog in CHAIN_NOISE:
+            continue
+        out.append(words)
+    return out
+
+
+def _dms_label(args):
+    """args: everything after 'dms'."""
+    args = [a for a in args if a != '']
+    if not args:
+        return 'dms'
+    if args[0] != 'ipc':
+        return ' '.join(args[:1] + [a for a in args[1:] if not a.startswith('-')]).replace('-', ' ')
+    rest = args[2:] if len(args) > 1 and args[1] == 'call' else args[1:]
+    if not rest:
+        return 'dms'
+    target = rest[0]
+    method = rest[1] if len(rest) > 1 else ''
+    extra = rest[2:]
+    if target.lower() == 'clearall' or method.lower() == 'clearall':
+        return 'clear notifications'
+    if target == 'dash' and extra:
+        return extra[0]                          # dash toggle wallpaper -> wallpaper
+    name = DMS_TARGETS.get(target, target.replace('-', ' '))
+    m = method.lower()
+    if m in DMS_SILENT_METHODS or not m:
+        return name
+    if m in ('increment', 'decrement') and extra:
+        return f"{name} {'+' if m == 'increment' else '-'}{extra[0]}"
+    if m == 'playpause':
+        return 'play/pause'
+    if target == 'notifications' and m == 'close':
+        return 'close notifications'
+    return f"{name} {re.sub(r'(?<!^)(?=[A-Z])', ' ', method).lower()}"
+
+
+def _command_label(words):
+    prog = Path(words[0]).name
+    args = words[1:]
+    if prog == 'umbriel' and args[:1] == ['msg'] and len(args) > 1:
+        if args[1] == 'scratchpad-toggle' and len(args) > 2:
+            return args[2].replace('_', ' ')
+        return compositor_label(' '.join(args[1:]))
+    if prog == 'noctalia' and args[:1] == ['msg'] and len(args) > 1:
+        sub = ' '.join(args[1:])
+        m = re.match(r'^panel-toggle (?:\S+/)?([^/\s:]+)', sub)
         if m:
             return PANEL_NAMES.get(m.group(1), m.group(1))
-        m = re.match(r'^(?:noctalia|umbriel) msg (.+)$', cmd)
-        if m:
-            label = m.group(1)
-            label = re.sub(r'-toggle\b', '', label)
-            label = label.replace('session lock', 'lock screen')
-            return label.replace('-', ' ')
-        prog = cmd.split()[0] if cmd.split() else cmd
-        return Path(prog).name
+        sub = re.sub(r'-toggle\b', '', sub)
+        sub = sub.replace('session lock', 'lock screen')
+        return sub.replace('-', ' ')
+    if prog == 'dms':
+        return _dms_label(args)
+    if prog == 'gtk-launch' and args:
+        return args[0].removesuffix('.desktop')
+    return prog.replace('_', ' ')
 
+
+def spawn_label(cmd):
+    cmds = _meaningful_commands(cmd)
+    if not cmds:
+        return ''
+    labels = [_command_label(w) for w in cmds]
+    if 'clear notifications' in labels:
+        return 'clear notifications'
+    # A chain like "lock ; dpms-off" is labelled by its first step; the
+    # trailing "…" says there's more (use a "# label:" comment to override).
+    return labels[0] + ('…' if len(labels) > 1 else '')
+
+
+def compositor_label(action):
     tokens = action.split()
+    if not tokens:
+        return ''
     name = tokens[0]
     args = [a for a in tokens[1:] if not a.startswith('--')]
 
@@ -441,15 +569,24 @@ def action_label(action):
     if name == 'window-move-to-workspace' and args:
         return f"move-> ws {args[0]}"
     # Scrolling layout: primary extent = width, secondary = height.
-    m = re.match(r'^window-modify-(primary|secondary)-extent$', name)
+    m = re.match(r'^window-(modify|set)-(primary|secondary)-extent$', name)
     if m and args:
-        dim = 'width' if m.group(1) == 'primary' else 'height'
+        dim = 'width' if m.group(2) == 'primary' else 'height'
         return f"{dim} {_fmt_fraction(args[0])}"
 
     label = ACTION_NAMES.get(name) or _generic_compositor_label(name)
     if args:
         label += ' ' + ' '.join(args)
     return label
+
+
+def action_label(action):
+    action = action.strip()
+    if not action:
+        return ''
+    if action.startswith('spawn '):
+        return spawn_label(action[len('spawn '):])
+    return compositor_label(action)
 
 
 def bind_action(value):
