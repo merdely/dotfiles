@@ -26,6 +26,7 @@ down = "overview_spread"
 "Mod+Shift+Z" = "spawn umbriel msg scratchpad-toggle bitwarden"
 "Mod+Shift+X" = "spawn umbriel msg scratchpad-toggle cameras"
 "Mod+Shift+C" = "spawn umbriel msg scratchpad-toggle calculator"
+"Mod+Shift+O" = "spawn umbriel msg scratchpad-toggle calendar"
 "Mod+Shift+Backslash" = "spawn umbriel msg scratchpad-toggle term-agent"
 "Mod+Shift+M" = "spawn umbriel msg scratchpad-toggle btop"
 "Mod+Ctrl+M" = "spawn umbriel msg scratchpad-toggle media"
@@ -245,6 +246,17 @@ hide_when_empty = true
 [[window_rule]]
 match.app_id = "Bitwarden"
 default_scratchpad = "bitwarden"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "calendar"
+spawn_when_empty = "dev.duxlabs.calendar"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^dev[.]duxlabs[.]calendar$"
+default_scratchpad = "calendar"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
 
