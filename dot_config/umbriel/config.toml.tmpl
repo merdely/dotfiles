@@ -17,7 +17,7 @@
 files = []
 
 [include.optional]
-files = ["~/.config/umbriel/{{ .chezmoi.hostname }}.toml"]
+files = ["~/.config/umbriel/mercury.toml"]
 
 # ==============================================================================
 # General
@@ -220,6 +220,7 @@ down = "overview_spread"
 "Mod+Shift+Backslash" = "spawn umbriel msg scratchpad-toggle term-agent"
 "Mod+Shift+M" = "spawn umbriel msg scratchpad-toggle btop"
 "Mod+Ctrl+M" = "spawn umbriel msg scratchpad-toggle media"
+"Mod+Shift+Ctrl+Slash" = "spawn umbriel msg scratchpad-toggle niri_help"
 "Mod+Shift+Slash" = "spawn umbriel msg scratchpad-toggle help"
 "Mod+Shift+Comma" = "spawn umbriel msg scratchpad-toggle htop"
 "Mod+Shift+Period" = "spawn umbriel msg scratchpad-toggle nvtop"
@@ -651,12 +652,23 @@ default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "help"
+spawn_when_empty = "imv -w umbriel_help -f -r -n keymap_super.svg ~/Pictures/umbriel_help/*.svg"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "umbriel_help"
+default_scratchpad = "help"
+default_floating = true
+default_floating_size = { width = 1.00, height = 1.00 }
+
+[[scratchpad]]
+name = "niri_help"
 spawn_when_empty = "imv -w niri_help -f -r -n keymap_super.svg ~/Pictures/niri_help/*.svg"
 hide_when_empty = true
 
 [[window_rule]]
 match.app_id = "niri_help"
-default_scratchpad = "help"
+default_scratchpad = "niri_help"
 default_floating = true
 default_floating_size = { width = 1.00, height = 1.00 }
 
