@@ -60,7 +60,7 @@ default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "outlook_help"
-spawn_when_empty = "imv -w outlook_help -W 820 -H 1110 ~/Pictures/'Outlook Keybinds'.png"
+spawn_when_empty = "~/.config/umbriel/imv.sh -w outlook_help ~/Pictures/'Outlook Keybinds'.png"
 hide_when_empty = true
 
 [[window_rule]]
