@@ -62,6 +62,7 @@ down = "overview_spread"
 "Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+N" = "spawn dms ipc call notepad toggle"
+"Mod+Ctrl+N" = "spawn dms ipc call notepad toggleExpand"
 "Mod+Shift+S" = "spawn dms screenshot"
 "Print" = "spawn dms screenshot"
 "Mod+N" = "spawn dms ipc call notifications toggle"
