@@ -1,5 +1,8 @@
 program_options:
   tray: true
+  menu: flat
+  file_manager: xdg-open
+  menu_update_workaround: false
 device_config:
   - id_uuid: 04FA-AE67
     ignore:  true
