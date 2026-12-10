@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=ydotool
+Exec=ydotool
+Terminal=false
+Type=Application
+Categories=
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
