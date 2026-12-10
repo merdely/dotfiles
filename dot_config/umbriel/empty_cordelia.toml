@@ -1,0 +1,70 @@
+# vim: ft=toml :
+
+[keybinds]
+
+"Mod+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' && pkill -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' || rofi -modi 1pass:~/.local/bin/rofi-1pass -show 1pass >> /tmp/r 2>&1\""  # label: rofi-1pass
+"Mod+Shift+A" = "spawn umbriel msg scratchpad-toggle slack"
+"Mod+Shift+Z" = "spawn umbriel msg scratchpad-toggle 1password"
+"Mod+Shift+X" = "spawn umbriel msg scratchpad-toggle notion"
+
+"Mod+Shift+W" = "spawn umbriel msg scratchpad-toggle outlook"
+"Mod+Ctrl+W" = "spawn umbriel msg scratchpad-toggle outlook_help"
+
+# "Mod+Ctrl+O" = "spawn bash \"pgrep -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' && pkill -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' || imv -i outlook-help -W 820 -H 1110 ~/Pictures/'Outlook Keybinds.png'\""
+
+[[scratchpad]]
+name = "slack"
+spawn_when_empty = "slack"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "slack"
+default_scratchpad = "slack"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+match.is_focused = true
+
+[[scratchpad]]
+name = "1password"
+spawn_when_empty = "com.onepassword.OnePassword"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "com.onepassword.OnePassword"
+default_scratchpad = "1password"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "notion"
+spawn_when_empty = "io.github.brunofin.Cohesion"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "io.github.brunofin.Cohesion"
+default_scratchpad = "notion"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+match.is_focused = true
+
+[[scratchpad]]
+name = "outlook"
+spawn_when_empty = "prospect-mail"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "prospect-mail"
+default_scratchpad = "outlook"
+default_floating = true
+default_floating_size = { width = 0.90, height = 0.90 }
+
+[[scratchpad]]
+name = "outlook_help"
+spawn_when_empty = "imv -w outlook_help -W 820 -H 1110 ~/Pictures/'Outlook Keybinds'.png"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "outlook_help"
+default_scratchpad = "outlook_help"
+default_floating = true
+
