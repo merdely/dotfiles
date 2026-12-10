@@ -14,7 +14,7 @@
 
 [[scratchpad]]
 name = "slack"
-spawn_when_empty = "slack"
+spawn_when_empty = "gtk-launch slack.desktop"
 hide_when_empty = true
 
 [[window_rule]]
