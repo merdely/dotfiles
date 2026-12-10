@@ -223,7 +223,7 @@ match.app_id = "signal"
 default_scratchpad = "signal"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
-match.is_focused = true
+# match.is_focused = true
 # dim_behind = 0.0
 # blur = false
 
