@@ -739,11 +739,11 @@ default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "guifm"
-spawn_when_empty = "luciole"
+spawn_when_empty = "dfiles"
 hide_when_empty = true
 
 [[window_rule]]
-match.app_id = "dev.noctalia.luciole"
+match.app_id = "^(dev[.]noctalia[.]luciole|dev[.].duxlabs[.]dfiles)$"
 default_scratchpad = "guifm"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
