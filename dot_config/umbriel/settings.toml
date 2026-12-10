@@ -291,18 +291,16 @@ hide_when_empty = true
 match.app_id = "umbriel_help"
 default_scratchpad = "help"
 default_floating = true
-# default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "niri_help"
-spawn_when_empty = "imv -w niri_help -r -n keymap_super.svg ~/Pictures/niri_help/*.svg"
+spawn_when_empty = "imv -w niri_help -W 1728 -H 972 -r -n keymap_super.svg ~/Pictures/niri_help/*.svg"
 hide_when_empty = true
 
 [[window_rule]]
 match.app_id = "niri_help"
 default_scratchpad = "niri_help"
 default_floating = true
-default_floating_size = { width = 1.00, height = 1.00 }
 
 [[scratchpad]]
 name = "cameras"
