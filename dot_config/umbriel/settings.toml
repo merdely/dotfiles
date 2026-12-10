@@ -284,7 +284,7 @@ default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "help"
-spawn_when_empty = "imv -w umbriel_help -W 900 -H 900 -r -n keymap_super.svg ~/Pictures/umbriel_help/*.svg"
+spawn_when_empty = "imv -w umbriel_help -f -r -n keymap_super.svg ~/Pictures/umbriel_help/*.svg"
 hide_when_empty = true
 
 [[window_rule]]
