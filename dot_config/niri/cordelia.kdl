@@ -19,7 +19,8 @@ spawn-sh-at-startup "gtk-launch librewolf.desktop"
 spawn-sh-at-startup "$HOME/.config/niri/scratchpad -m logseq"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m prospect-mail"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m slack"
-spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m com.notion.app.desktop.notion"
+// spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m com.notion.app.desktop.notion"
+spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m cohesion io.github.brunofin.Cohesion"
 spawn-sh-at-startup "sleep 3 ; $HOME/.config/niri/scratchpad -m -c dcal dev.duxlabs.calendar"
 spawn-sh-at-startup "sleep 3 ; solaar -w hide"
 spawn-sh-at-startup "sleep 3 ; udiskie --no-menu-update-workaround --menu flat --no-file-manager --no-terminal --tray"
@@ -32,7 +33,7 @@ binds {
     Mod+Shift+A          hotkey-overlay-title="Open Slack"       { spawn-sh "$HOME/.config/niri/scratchpad slack"; }
     Mod+Shift+O          hotkey-overlay-title="Open Outlook"     { spawn-sh "$HOME/.config/niri/scratchpad prospect-mail"; }
     Mod+Shift+W          hotkey-overlay-title="Open Outlook"     { spawn-sh "$HOME/.config/niri/scratchpad prospect-mail"; }
-    Mod+Shift+X          hotkey-overlay-title="Open Notion"      { spawn-sh "$HOME/.config/niri/scratchpad com.notion.app.desktop.notion"; }
+    Mod+Shift+X          hotkey-overlay-title="Open Notion"      { spawn-sh "$HOME/.config/niri/scratchpad io.github.brunofin.Cohesion"; }
     Mod+Shift+Z          hotkey-overlay-title="Open 1password"   { spawn-sh "$HOME/.config/niri/scratchpad com.onepassword.OnePassword"; }
     Mod+Ctrl+O           hotkey-overlay-title="Open Outlook Keybinds" { spawn-sh "pgrep -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' && pkill -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' || imv -i outlook-help -W 820 -H 1110 ~/Pictures/'Outlook Keybinds.png'"; }
     Mod+Ctrl+Comma       hotkey-overlay-title="htop"             { spawn-sh "$HOME/.config/niri/scratchpad htop"; }
@@ -91,7 +92,7 @@ window-rule {
 
 // Open scratchpad apps floating
 window-rule {
-    match app-id=r#"^(btop|htop|com.notion.app.desktop.notion|com.onepassword.OnePassword|logseq|prospect-mail)"#
+    match app-id=r#"^(btop|htop|cohesion|com.notion.app.desktop.notion|com.onepassword.OnePassword|logseq|prospect-mail)"#
     open-maximized false
     open-floating true
 }
