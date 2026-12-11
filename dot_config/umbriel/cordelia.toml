@@ -15,7 +15,7 @@
 [[window_rule]]
 match.app_id = "^(librewolf|firefox)"
 match.at_startup = true
-default_output = "DP-6"
+default_output = "DP-7"
 
 [[scratchpad]]
 name = "slack"
