@@ -1,0 +1,44 @@
+# these did not fix it
+#protocol unix,inet,inet6,netlink
+#ignore seccomp
+#seccomp !chroot
+
+noblacklist /sys/module
+whitelist /sys/module/nvidia*
+read-only /sys/module/nvidia*
+
+noblacklist ${HOME}/.config/zoom
+mkdir ${HOME}/.config/zoom
+whitelist ${HOME}/.config/zoom
+
+noblacklist ${HOME}/.config/librewolf
+noblacklist ${HOME}/.config/librewolf/librewolf
+whitelist ${HOME}/.config/librewolf/librewolf/profiles.ini
+read-only ${HOME}/.config/librewolf/librewolf/profiles.ini
+
+noblacklist ${HOME}/.librewolf
+whitelist ${HOME}/.librewolf/profiles.ini
+read-only ${HOME}/.librewolf/profiles.ini
+
+noblacklist ${HOME}/.config/mozilla/firefox
+whitelist ${HOME}/.config/mozilla/firefox/profiles.ini
+read-only ${HOME}/.config/mozilla/firefox/profiles.ini
+
+ignore nogroups
+
+dbus-user.talk io.gitlab.librewolf.*
+dbus-user.talk org.freedesktop.portal.Desktop
+# dbus-user.talk org.freedesktop.portal.Secret
+whitelist /usr/share/pipewire/client.conf
+ignore noroot
+
+# Get GPU working
+noblacklist /usr/lib/x86_64-linux-gnu/dri
+noblacklist /usr/lib/i386-linux-gnu/dri
+noblacklist /dev/dri
+noblacklist /dev/nvidia*
+noblacklist /tmp/.X11-unix
+#noblacklist /run/user/1000/wayland-0
+noblacklist /sys/module
+whitelist /sys/module/nvidia*
+read-only /sys/module/nvidia*
