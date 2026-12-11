@@ -29,7 +29,7 @@ spawn_when_empty = "gtk-launch com.onepassword.OnePassword"
 hide_when_empty = true
 
 [[window_rule]]
-match.app_id = "gtk-launch com.onepassword.OnePassword"
+match.app_id = "com.onepassword.OnePassword"
 default_scratchpad = "1password"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
