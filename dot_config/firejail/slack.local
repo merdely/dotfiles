@@ -19,4 +19,4 @@ dbus-user.talk org.kde.StatusNotifierWatcher
 dbus-user.talk io.gitlab.librewolf.*
 dbus-user.talk org.freedesktop.portal.Desktop
 dbus-user.talk org.freedesktop.portal.Secret
-private-bin electron,electron[0-9],electron[0-9][0-9],locale,sh,slack,xdg-open,grep
+private-bin electron,electron[0-9],electron[0-9][0-9],locale,sh,slack,xdg-open,grep,sed,librewolf,xdg-mime,tr,awk,head,cut,basename,x-www-browser,realpath,env
