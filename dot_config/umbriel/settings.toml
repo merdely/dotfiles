@@ -202,7 +202,6 @@ default_maximize = false
 [[window_rule]]
 match.app_id = "^(librewolf|firefox)"
 match.at_startup = true
-default_output = "DP-1"
 
 [[window_rule]]
 match.app_id = "^(librewolf|firefox|code-oss|chromium|com[.]notion[.]app[.]desktop[.]notion|fr[.]handbrake[.]ghb|FreeTube|io[.]github[.]celluloid_player[.]Celluloid|io[.]github[.]ungoogled_software[.]ungoogled_chromium|gimp|labwc|LM Studio|obsidian|vlc|Tor Browser)"
