@@ -22,7 +22,6 @@ match.app_id = "slack"
 default_scratchpad = "slack"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
-match.is_focused = true
 
 [[scratchpad]]
 name = "1password"
@@ -45,7 +44,6 @@ match.app_id = "cohesion"
 default_scratchpad = "notion"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
-match.is_focused = true
 
 [[scratchpad]]
 name = "outlook"
