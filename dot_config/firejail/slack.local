@@ -15,6 +15,8 @@ noblacklist ${HOME}/.config/mozilla/firefox
 whitelist ${HOME}/.config/mozilla/firefox/profiles.ini
 read-only ${HOME}/.config/mozilla/firefox/profiles.ini
 
+dbus-user.talk org.kde.StatusNotifierWatcher
+dbus-user.talk io.gitlab.librewolf.*
 dbus-user.talk org.freedesktop.portal.Desktop
 dbus-user.talk org.freedesktop.portal.Secret
 private-bin electron,electron[0-9],electron[0-9][0-9],locale,sh,slack,xdg-open,grep
