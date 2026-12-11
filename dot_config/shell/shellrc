@@ -151,8 +151,8 @@ alias ve='ssh earth   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -
 alias vre='ssh earth  sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote-apps'
 alias vj='ssh jupiter sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias vm='ssh mercury sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias pce='ssh earth docker exec -it arcane-shell pull_container'
-alias pcj='ssh earth docker exec -it arcane-shell pull_container'
+alias pce='ssh -t earth docker exec -it arcane-shell pull_container'
+alias pcj='ssh -t earth docker exec -it arcane-shell pull_container'
 
 alias c='chezmoi'
 # shellcheck disable=2139
