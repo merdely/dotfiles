@@ -28,7 +28,7 @@ ignore nogroups
 
 dbus-user.talk io.gitlab.librewolf.*
 dbus-user.talk org.freedesktop.portal.Desktop
-# dbus-user.talk org.freedesktop.portal.Secret
+dbus-user.talk org.freedesktop.portal.Secret
 whitelist /usr/share/pipewire/client.conf
 ignore noroot
 
