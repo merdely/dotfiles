@@ -1,0 +1,5 @@
+noblacklist ${HOME}/.local/lib/slack
+mkdir ${HOME}/.local/lib/slack
+whitelist ${HOME}/.local/lib/slack
+
+private-bin electron,electron[0-9],electron[0-9][0-9],locale,sh,slack,xdg-open,grep
