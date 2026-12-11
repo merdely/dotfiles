@@ -48,7 +48,7 @@ down = "overview_spread"
 # "Mod+Shift+Slash" = "cheatsheet-toggle"
 "Mod+Shift+E" = "session-quit"
 "Mod+Shift+P" = "dpms-off"
-"Mod+Apostrophe" = "spawn dms ipc call inhibit toggle"
+"Mod+Apostrophe" = "spawn dms ipc call inhibit toggleFor 240"
 "Mod+Tab" = { action = "overview-toggle spread", repeat = false }
 
 ## Not with dms, I don't think
