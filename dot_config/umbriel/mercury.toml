@@ -10,3 +10,9 @@ focus_at_startup = true
 [output.DP-1]
 mode = "1920x1080"
 position = [3840, 0]
+
+[[window_rule]]
+match.app_id = "^(librewolf|firefox)"
+match.at_startup = true
+default_output = "DP-1"
+
