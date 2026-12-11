@@ -115,6 +115,8 @@ alias apk='ANSIBLE_SSH_ARGS="-o GlobalKnownHostsFile=/dev/null -o UserKnownHosts
 alias dos_rsync='rsync -rtcvP'
 alias which='command -v'
 alias u=umbriel
+# shellcheck disable=2154
+alias setup_chroot='for d in dev dev/pts proc sys run; do sudo mount --bind /$d /mnt/$d; done'
 
 # Docker
 alias sudocker='sudo su - -s /bin/bash docker -- '
