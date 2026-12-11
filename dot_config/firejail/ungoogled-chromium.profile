@@ -29,17 +29,8 @@ whitelist ${HOME}/.config/ungoogled-chromium-*
 noblacklist /dev/hidraw*
 ignore private-dev
 
-# noblacklist ${HOME}/.config/ungoogled-chromium-mike
-# whitelist ${HOME}/.config/ungoogled-chromium-mike
-
-# noblacklist ${HOME}/.config/ungoogled-chromium-doh
-# whitelist ${HOME}/.config/ungoogled-chromium-doh
-
-# noblacklist ${HOME}/.config/ungoogled-chromium-cr
-# whitelist ${HOME}/.config/ungoogled-chromium-cr
-
-
 dbus-user.talk org.freedesktop.portal.Desktop
+dbus-user.talk org.freedesktop.portal.Secret
 whitelist /usr/share/pipewire/client.conf
 read-only /usr/share/pipewire/client.conf
 ignore noroot
