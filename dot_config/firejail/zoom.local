@@ -26,6 +26,7 @@ read-only ${HOME}/.config/mozilla/firefox/profiles.ini
 
 ignore nogroups
 
+dbus-user filter
 dbus-user.talk io.gitlab.librewolf.*
 dbus-user.talk org.freedesktop.portal.Desktop
 dbus-user.talk org.freedesktop.portal.Secret
