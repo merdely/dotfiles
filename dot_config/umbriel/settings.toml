@@ -83,8 +83,8 @@ down = "overview_spread"
 "Mod+Ctrl+Shift+L" = "column-move-to-output-right"
 "Mod+Ctrl+Alt+Shift+H" = "window-focus-or-output-left"
 "Mod+Ctrl+Alt+Shift+L" = "window-focus-or-output-right"
-"XF86Tools" = { action = "spawn dms ipc call lock ; umbriel msg dpms-off", allow_when_locked=true }
-"Mod+Alt+L" = { action = "spawn dms ipc call lock", allow_when_locked=true }
+"XF86Tools" = { action = "spawn dms ipc call lock lock ; umbriel msg dpms-off", allow_when_locked=true }
+"Mod+Alt+L" = { action = "spawn dms ipc call lock lock", allow_when_locked=true }
 "Mod+BracketLeft" = "window-consume-or-expel-left"
 "Mod+BracketRight" = "window-consume-or-expel-right"
 "Mod+I" = "workspace-previous"
