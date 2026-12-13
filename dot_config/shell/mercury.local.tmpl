@@ -77,9 +77,9 @@ alias pipx_upgrade='for f in mercury earth jupiter io pluto ceres; do echo "$f";
 
 export PODMAN_COMPOSE_WARNING_LOGS=false
 
-alias claude="$HOME/.local/bin/agent -c"
-alias pi="$HOME/.local/bin/agent -p"
-alias opencode="$HOME/.local/bin/agent -o"
+alias claude="$HOME/.local/bin/agent --claude"
+alias pi="$HOME/.local/bin/agent --pi"
+alias opencode="$HOME/.local/bin/agent --opencode"
 
 alias restart_atuin='for f in tarvos io carme metis saturn pluto carme jupiter earth dia venus ; do atuin daemon restart; done'
 
