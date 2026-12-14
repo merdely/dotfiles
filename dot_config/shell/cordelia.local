@@ -1,7 +1,7 @@
 # alias claude="$HOME/.local/bin/bubblewrap_claude.sh"
-alias claude="$HOME/.local/bin/agent -c"
-alias pi="$HOME/.local/bin/agent -p"
-alias opencode="$HOME/.local/bin/agent -o"
+alias claude="$HOME/.local/bin/agent --claude"
+alias pi="$HOME/.local/bin/agent --pi"
+alias opencode="$HOME/.local/bin/agent --opencode"
 # use atuin
 # . <(fzf --zsh)
 
