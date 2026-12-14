@@ -298,6 +298,15 @@ function gitpushtag() {
   git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
 
+function gittagpush() {
+  [ -z "$1" ] && { echo "usage: gitbump VERSION" ; return 1 ; }
+  VER=$1
+  FIRST=$(echo "$VER" | cut -b1)
+  [[ "$FIRST" != "v" ]] && VER=v$VER
+  git tag -a "$VER" -m "$VER" -f
+  git push origin HEAD && git push origin refs/tags/"$VER" -f
+}
+
 if [[ "$ID" == arch || "$ID_LIKE" == *arch* ]]; then
   alias ls_orphans='pacman -Qdtq'
   # shellcheck disable=2154
