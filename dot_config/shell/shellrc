@@ -283,26 +283,23 @@ __gitver() {
 
 function gittag() {
   VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
-  shift
   git tag -a "$VER" -m "$VER" -f
 }
 
 function gitpushtag() {
   VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
-  shift
   git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
 
 function gittagpush() {
   VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
-  shift
   gittag "$VER"
   gittagpush "$VER"
 }
 
 function gitbump() {
   VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
-  shift
+  [ -n "$2" ] && shift
   MSG="chore: bump version to $VER"
   [ -n "$2" ] && MSG="$*"
   git commit -am  "$MSG"
