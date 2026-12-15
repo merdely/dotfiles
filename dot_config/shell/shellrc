@@ -303,12 +303,9 @@ function gitbump() {
   [ -n "$2" ] && shift
   MSG="chore: bump version to $VER"
   [ -n "$2" ] && MSG="$*"
-  echo "git commit -am  \"$MSG\""
-  echo "gittagpush \"$VER\""
-  # git commit -am  $MSG"
-  # gittagpush $VER"
+  git commit -am "${MSG:-chore}"
+  gittagpush "$VER"
 }
-
 
 if [[ "$ID" == arch || "$ID_LIKE" == *arch* ]]; then
   alias ls_orphans='pacman -Qdtq'
