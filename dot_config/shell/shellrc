@@ -295,7 +295,7 @@ function gitpushtag() {
 function gittagpush() {
   VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
   gittag "$VER"
-  gittagpush "$VER"
+  gitpushtag "$VER"
 }
 
 function gitbump() {
