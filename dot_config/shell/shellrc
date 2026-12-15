@@ -279,6 +279,7 @@ __gitver() {
   [ -z "$VER" ] && VER=$1
   FIRST=$(echo "$VER" | cut -b1)
   [[ "$FIRST" != "v" ]] && VER=v$VER
+  echo "$VER"
 }
 
 function gittag() {
