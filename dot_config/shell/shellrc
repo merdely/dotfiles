@@ -302,8 +302,8 @@ function gitbump() {
   [ -n "$2" ] && shift
   MSG="chore: bump version to $VER"
   [ -n "$2" ] && MSG="$*"
-  git commit -am  "$MSG"
-  gittagpush "$VER"
+  echo git commit -am  "$MSG"
+  echo gittagpush "$VER"
 }
 
 
