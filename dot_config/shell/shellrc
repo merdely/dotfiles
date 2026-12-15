@@ -269,43 +269,46 @@ else
   unset SSH_AUTH_SOCK_OLD
 fi
 
-function gitbump() {
-  [ -z "$1" ] && { echo "usage: gitbump VERSION" ; return 1 ; }
-  VER=$1
+__gitver() {
+  if [ -r ./Dockerfile ]; then
+    if grep -Eq "^[[:space:]]*ARG CONTAINER_VERSION=" ./Dockerfile; then
+      VER=$(awk -F= '{print $2}' ./Dockerfile)
+    fi
+  fi
+  { [ -z "$VER" ] && [ -z "$1" ] ; } && return 1
+  [ -z "$VER" ] && VER=$1
   FIRST=$(echo "$VER" | cut -b1)
   [[ "$FIRST" != "v" ]] && VER=v$VER
-  shift
-  MSG="chore: bump version to $VER"
-  [ -n "$2" ] && MSG="$*"
-  git commit -am  "$MSG"
-  git tag -a "$VER" -m "$VER" -f
-  git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
 
 function gittag() {
-  [ -z "$1" ] && { echo "usage: gitbump VERSION" ; return 1 ; }
-  VER=$1
-  FIRST=$(echo "$VER" | cut -b1)
-  [[ "$FIRST" != "v" ]] && VER=v$VER
+  VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
+  shift
   git tag -a "$VER" -m "$VER" -f
 }
 
 function gitpushtag() {
-  [ -z "$1" ] && { echo "usage: gitbump VERSION" ; return 1 ; }
-  VER=$1
-  FIRST=$(echo "$VER" | cut -b1)
-  [[ "$FIRST" != "v" ]] && VER=v$VER
+  VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
+  shift
   git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
 
 function gittagpush() {
-  [ -z "$1" ] && { echo "usage: gitbump VERSION" ; return 1 ; }
-  VER=$1
-  FIRST=$(echo "$VER" | cut -b1)
-  [[ "$FIRST" != "v" ]] && VER=v$VER
-  git tag -a "$VER" -m "$VER" -f
-  git push origin HEAD && git push origin refs/tags/"$VER" -f
+  VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
+  shift
+  gittag "$VER"
+  gittagpush "$VER"
 }
+
+function gitbump() {
+  VER=$(__gitver "$1") || { echo "usage: gitbump VERSION" ; return 1 ; }
+  shift
+  MSG="chore: bump version to $VER"
+  [ -n "$2" ] && MSG="$*"
+  git commit -am  "$MSG"
+  gittagpush "$VER"
+}
+
 
 if [[ "$ID" == arch || "$ID_LIKE" == *arch* ]]; then
   alias ls_orphans='pacman -Qdtq'
