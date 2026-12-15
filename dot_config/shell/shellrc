@@ -272,7 +272,7 @@ fi
 __gitver() {
   if [ -r ./Dockerfile ]; then
     if grep -Eq "^[[:space:]]*ARG CONTAINER_VERSION=" ./Dockerfile; then
-      VER=$(awk -F= '{print $2}' ./Dockerfile)
+      VER=$(awk -F= '/^[[:space:]]*ARG CONTAINER_VERSION=/{print $2}' ./Dockerfile)
     fi
   fi
   { [ -z "$VER" ] && [ -z "$1" ] ; } && return 1
