@@ -3,6 +3,7 @@
 [keybinds]
 
 "Mod+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' && pkill -u $LOGNAME -f -- '^((/usr(/local)?)?/bin/)?[r]ofi -modi 1pass:' || rofi -modi 1pass:~/.local/bin/rofi-1pass -show 1pass >> /tmp/r 2>&1\""  # label: rofi-1pass
+"Mod+Ctrl+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' && pkill -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw|-markup-rows -dmenu)' || env PATH=$HOME/.local/bin:$PATH rofi-rbw --use-notify-send\""
 "Mod+Shift+A" = "spawn umbriel msg scratchpad-toggle slack"
 "Mod+Shift+Z" = "spawn umbriel msg scratchpad-toggle 1password"
 "Mod+Shift+X" = "spawn umbriel msg scratchpad-toggle notion"
