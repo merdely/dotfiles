@@ -16,10 +16,10 @@
 [include]
 files = ["settings.toml"]
 
-[include.optional]
-files = 
-  - "{{ .chezmoi.hostname }}.toml"
-  - "local.toml"
+[[include.optional]]
+files = "{{ .chezmoi.hostname }}.toml"
+[[include.optional]]
+files = "local.toml"
 
 # ==============================================================================
 # General
