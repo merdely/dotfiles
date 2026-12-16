@@ -17,8 +17,9 @@
 files = ["settings.toml"]
 
 [include.optional]
-files = ["{{ .chezmoi.hostname }}.toml"]
-files = ["local.toml"]
+files = 
+  - "{{ .chezmoi.hostname }}.toml"
+  - "local.toml"
 
 # ==============================================================================
 # General
