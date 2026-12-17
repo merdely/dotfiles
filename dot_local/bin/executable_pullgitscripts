@@ -9,6 +9,10 @@ progname=${progname%.sh}
 default_hosts=(mercury earth jupiter)
 all_hosts=("${default_hosts[@]}" venus saturn carme metis tarvos atlas ariel elara neso pluto ceres sedna eris neptune)
 
+# shellcheck disable=1091
+[[ -r "${XDG_CONFIG_HOME:="$HOME"/.config}"/pullgitscripts ]] &&
+  source "$XDG_CONFIG_HOME"/pullgitscripts
+
 usage() {
   echo "usage: $progname [Options] [host1..hostN]"
   echo
