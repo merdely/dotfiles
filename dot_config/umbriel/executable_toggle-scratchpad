@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Toggle the focused Umbriel window in and out of a scratchpad.
+
+Focused window is in a scratchpad:
+    Pop it out onto the current workspace, focused and in front, and hide
+    the scratchpad. Tiled at the right end of the strip by default; floating
+    if POP_FLOAT is set.
+
+Focused window is not in a scratchpad:
+    Move it into the scratchpad named by the last matching [[window_rule]]
+    (match.app_id + default_scratchpad), or into CATCHALL_PAD when no rule
+    names one. Then show that scratchpad with this window focused.
+
+Environment:
+    POP_FLOAT=1       pop windows out floating instead of tiled
+    WRITE_LOG=1       append a log to $XDG_CACHE_HOME/umbriel/toggle-scratchpad.log
+    CATCHALL_PAD=name scratchpad for windows with no rule (default "misc")
+    UMBRIEL_CONFIG    main config path, if you start Umbriel with -c
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import tomllib
+
+# Key names in `umbriel focused-window --json`.
+APP_ID_KEYS = ("app_id", "appid", "app-id")
+SCRATCHPAD_KEYS = ("scratchpad", "scratchpad_name", "in_scratchpad")
+ID_KEYS = ("id", "window_id")
+
+
+def env_flag(name):
+    return os.environ.get(name, "").strip().lower() not in ("", "0", "false", "no")
+
+
+POP_FLOAT = env_flag("POP_FLOAT")
+WRITE_LOG = env_flag("WRITE_LOG")
+CATCHALL_PAD = os.environ.get("CATCHALL_PAD") or "misc"
+LOG = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
+                   "umbriel", "toggle-scratchpad.log")
+
+
+# ---------------------------------------------------------------- logging
+
+def log(text):
+    if not WRITE_LOG:
+        return
+    try:
+        os.makedirs(os.path.dirname(LOG), exist_ok=True)
+        with open(LOG, "a") as f:
+            f.write(time.strftime("%H:%M:%S ") + text + "\n")
+    except OSError:
+        pass
+
+
+# ---------------------------------------------------------------- config
+
+def config_path():
+    """Same search order as Umbriel when started without -c."""
+    if os.environ.get("UMBRIEL_CONFIG"):
+        return os.environ["UMBRIEL_CONFIG"]
+    home = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    dirs = [home] + (os.environ.get("XDG_CONFIG_DIRS") or "/etc/xdg").split(":")
+    dirs += ["/usr/local/share", "/usr/share"]
+    for d in dirs:
+        p = os.path.join(d, "umbriel", "config.toml")
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def expand(path, base_dir):
+    """~, $VAR and ${VAR}, relative to the file that holds the include."""
+    path = os.path.expanduser(os.path.expandvars(path))
+    return os.path.normpath(os.path.join(base_dir, path))
+
+
+def collect_rules(path, rules, stack, required=True):
+    """Apply one file the way Umbriel does: its includes first, in list
+    order, then the file itself. [[window_rule]] entries accumulate;
+    `window_rule = []` throws away everything collected so far."""
+    path = os.path.realpath(path)
+    if path in stack:
+        log(f"include cycle at {path}")
+        return
+    try:
+        with open(path, "rb") as f:
+            cfg = tomllib.load(f)
+    except FileNotFoundError:
+        if required:
+            log(f"missing include {path}")
+        return
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        log(f"{path}: {e}")
+        return
+
+    base = os.path.dirname(path)
+    inc = cfg.get("include", {})
+    stack = stack | {path}
+    for p in inc.get("files", []):
+        collect_rules(expand(p, base), rules, stack, required=True)
+    for p in inc.get("optional", {}).get("files", []):
+        collect_rules(expand(p, base), rules, stack, required=False)
+
+    if "window_rule" in cfg:
+        if cfg["window_rule"] == []:
+            rules.clear()
+        else:
+            rules.extend(cfg["window_rule"])
+
+
+def window_rules():
+    # Preferred: the running compositor's merged list.
+    out = subprocess.run(["umbriel", "config", "get", "window_rule", "--json"],
+                         capture_output=True, text=True)
+    if out.returncode == 0:
+        try:
+            val = json.loads(out.stdout)
+            val = val.get("value", val) if isinstance(val, dict) else val
+            if isinstance(val, list):
+                return val
+        except json.JSONDecodeError:
+            pass
+    # Fallback: walk the config files ourselves.
+    rules = []
+    main = config_path()
+    if main:
+        collect_rules(main, rules, frozenset())
+    return rules
+
+
+def pad_for_app(app_id):
+    """default_scratchpad of the last matching rule (later rules win)."""
+    for rule in reversed(window_rules()):
+        pad = rule.get("default_scratchpad")
+        pattern = rule.get("match", {}).get("app_id")
+        if not pad or pattern is None:
+            continue
+        patterns = pattern if isinstance(pattern, list) else [pattern]
+        if any(re.search(p, app_id) for p in patterns):
+            return pad
+    return None
+
+
+# ---------------------------------------------------------------- umbriel
+
+def first(d, keys):
+    for k in keys:
+        if k in d:
+            return d[k]
+    return None
+
+
+def msg(*args):
+    r = subprocess.run(["umbriel", "msg", *args], capture_output=True, text=True)
+    log(f"msg {' '.join(args)} -> rc={r.returncode} {(r.stdout + r.stderr).strip()}")
+    return r.returncode == 0
+
+
+def query(*args):
+    r = subprocess.run(["umbriel", *args, "--json"], capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout)
+    except json.JSONDecodeError:
+        log(f"{' '.join(args)}: bad JSON: {r.stdout.strip()} {r.stderr.strip()}")
+        return None
+
+
+def all_windows():
+    data = query("windows")
+    wins = data if isinstance(data, list) else (data or {}).get("windows", [])
+    return [w for w in wins if isinstance(w, dict)]
+
+
+def find_window(win_id):
+    for w in all_windows():
+        if first(w, ID_KEYS) == win_id:
+            return w
+    return None
+
+
+def wait_for(win_id, test, tries=20):
+    """Poll until the compositor reports the change (up to ~0.5 s)."""
+    w = None
+    for _ in range(tries):
+        w = find_window(win_id)
+        if w is not None and test(w):
+            return w
+        time.sleep(0.025)
+    return w
+
+
+def pad_is_showing(pad):
+    return any(first(w, SCRATCHPAD_KEYS) == pad and w.get("visible")
+               for w in all_windows())
+
+
+# ---------------------------------------------------------------- actions
+
+def pop_out(win_id, pad):
+    msg("window-toggle-scratchpad", pad)
+    w = wait_for(win_id, lambda w: not first(w, SCRATCHPAD_KEYS))
+    log(f"after restore: {json.dumps(w)}")
+    if w is None or first(w, SCRATCHPAD_KEYS):
+        log("window still in a scratchpad; stopping")
+        return
+
+    # Get the floating/tiled state we want.
+    if bool(w.get("floating")) != POP_FLOAT:
+        msg("window-toggle-floating", str(win_id))
+
+    # Hide the rest of the pad so this window ends up in front.
+    if pad_is_showing(pad):
+        msg("scratchpad-toggle", pad)
+
+    msg("window-focus", str(win_id))
+    if not POP_FLOAT:
+        msg("column-move-to-last")
+
+
+def push_in(win_id, pad):
+    msg("window-move-to-scratchpad", pad)
+    w = wait_for(win_id, lambda w: first(w, SCRATCHPAD_KEYS) == pad)
+    log(f"after store: {json.dumps(w)}")
+    if w is None or first(w, SCRATCHPAD_KEYS) != pad:
+        log("window did not enter the scratchpad; stopping")
+        return
+
+    if not w.get("visible"):
+        msg("scratchpad-toggle", pad)
+    msg("window-focus", str(win_id))
+
+
+def main():
+    win = query("focused-window")
+    log(f"focused: {json.dumps(win)}  POP_FLOAT={POP_FLOAT}")
+    if not isinstance(win, dict) or "err" in win:
+        return
+
+    win_id = first(win, ID_KEYS)
+    app_id = first(win, APP_ID_KEYS) or ""
+    current = first(win, SCRATCHPAD_KEYS)
+    if win_id is None:
+        log("focused window has no id field; check ID_KEYS")
+        return
+
+    if current:
+        pad = current if isinstance(current, str) else (pad_for_app(app_id) or CATCHALL_PAD)
+        log(f"popping out of {pad!r}")
+        pop_out(win_id, pad)
+    else:
+        pad = pad_for_app(app_id) or CATCHALL_PAD
+        log(f"pushing {app_id!r} into {pad!r}")
+        push_in(win_id, pad)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
