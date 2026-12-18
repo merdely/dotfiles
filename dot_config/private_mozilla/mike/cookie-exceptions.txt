@@ -38,6 +38,7 @@ https://chromebook-mike-duet.erdely.in
 https://code.erdely.in
 https://code.erdelynet.com
 https://collabora.erdely.in
+https://connectivitycheck.gstatic.com
 https://cordelia.erdely.in
 https://crlaptop.erdely.in
 https://dav.erdely.in
@@ -58,6 +59,8 @@ https://*.elara.erdely.in
 https://elara.erdely.in
 https://erde.ly
 https://erdely.in
+https://*.eris.erdely.in
+https://eris.erdely.in
 https://ersa.erdely.in
 https://feishin.erdely.in
 https://files.erdely.in
@@ -69,6 +72,7 @@ https://fkb.erdely.in
 https://fkbmbr.erdely.in
 https://fkbmbr-motog7.erdely.in
 https://flamesolverr.erdely.in
+https://floci.erdely.in
 https://freshrss.erdely.in
 https://frigate.erdely.in
 https://frontdoor2cam.erdely.in
@@ -79,7 +83,7 @@ https://garagedoor2cam.erdely.in
 https://garagedoorcam2.erdely.in
 https://garagedoorcam3.erdely.in
 https://garagedoorcam.erdely.in
-https://git.erdely.in
+https://gitlab.erdely.in
 https://grafana.erdely.in
 https://ha4.erdely.co
 https://ha4.erdely.in
@@ -106,10 +110,6 @@ https://immichframe.erdely.in
 https://immichkiosk.erdely.in
 https://influxdb.erdely.in
 https://internaldns.erdely.in
-https://io.erdely.co
-https://*.io.erdely.in
-https://io.erdely.in
-https://io.erdelynet.com
 https://it-tools.erdely.in
 https://*.janus.erdely.in
 https://janus.erdely.in
@@ -124,8 +124,10 @@ https://*.jupiter.erdely.in
 https://jupiter.erdely.in
 https://jupiter.erdelynet.com
 https://kavita.erdely.in
+https://kestra.erdely.in
 https://kindle-holly.erdely.in
 https://kvm.erdely.in
+https://lapin.erdely.in
 https://leda.erdely.in
 https://lepotato.erdely.in
 https://links.erdely.in
@@ -182,8 +184,6 @@ https://openbao.erdely.in
 https://opencloud.erdely.in
 https://owncloud.erdely.in
 https://pandia.erdely.in
-https://pangolin.erdelynet.com
-https://pangolin-internal.erdelynet.com
 https://petcam.erdely.in
 https://phone-holly.erdely.in
 https://phone-lgk20v.erdely.in
@@ -198,6 +198,7 @@ https://porttest.erdely.in
 https://prometheus.erdely.in
 https://prowlarr.erdely.in
 https://proxima.erdely.in
+https://proxmox.erdely.in
 https://ps5.erdely.in
 https://qbt.erdely.in
 https://qui.erdely.in
@@ -215,6 +216,8 @@ https://roku-travel-plus.erdely.in
 https://saturn.erdely.in
 https://scale-withings.erdely.in
 https://search.erdelynet.com
+https://*.sedna.erdely.in
+https://sedna.erdely.in
 https://seerr.erdelynet.com
 https://shedcam.erdely.in
 https://shlink.erdely.in
@@ -302,6 +305,7 @@ https://tv-god-damn.erdely.in
 https://tv-living-room.erdely.in
 https://unifi.erdely.in
 https://unpackerr.erdely.in
+https://vault.erdely.in
 https://venus.erdely.in
 https://venus-wifi.erdely.in
 https://vpn.erdely.co
