@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Enable, disable or toggle Umbriel outputs.
+
+usage: toggle-outputs [-e | -d] [-f] [-n] [OUTPUT ...]
+
+  OUTPUT   connector or monitor names from `umbriel outputs` (e.g. eDP-1).
+           With none given, every output is targeted.
+  (none)   toggle: if any target is disabled, enable the disabled ones;
+           if all targets are enabled, disable them all.
+  -e       force enable
+  -d       force disable
+  -f       allow a disable that would leave no output enabled
+  -n       dry run: print what would be done
+"""
+import argparse
+import json
+import subprocess
+import sys
+
+NAME_KEYS = ("name", "connector", "output")
+ALT_NAME_KEYS = ("description", "monitor", "identity", "make_model")
+ENABLED_KEYS = ("enabled", "active")
+
+
+def first(d, keys):
+    for k in keys:
+        if k in d:
+            return d[k]
+    return None
+
+
+def outputs():
+    r = subprocess.run(["umbriel", "outputs", "--json"], capture_output=True, text=True)
+    try:
+        data = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        sys.exit(f"toggle-outputs: can't read `umbriel outputs --json`: {r.stderr.strip()}")
+    outs = data if isinstance(data, list) else data.get("outputs", [])
+    result = {}
+    for o in outs:
+        if not isinstance(o, dict):
+            continue
+        name = first(o, NAME_KEYS)
+        if not name:
+            continue
+        enabled = first(o, ENABLED_KEYS)
+        if enabled is None and "disabled" in o:
+            enabled = not o["disabled"]
+        aliases = {str(v) for v in (first(o, ALT_NAME_KEYS),) if v}
+        result[name] = {"enabled": bool(enabled) if enabled is not None else True,
+                        "aliases": aliases}
+    return result
+
+
+def resolve(requested, known):
+    """Map each requested name to a connector name (or keep it if unknown)."""
+    out = []
+    for req in requested:
+        if req in known:
+            out.append(req)
+            continue
+        match = [n for n, o in known.items() if req in o["aliases"]]
+        if match:
+            out.append(match[0])
+        else:
+            print(f"toggle-outputs: {req!r} not listed by umbriel outputs", file=sys.stderr)
+            out.append(req)
+    return list(dict.fromkeys(out))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Enable, disable or toggle Umbriel outputs.")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("-e", "--enable", action="store_true", help="force enable")
+    mode.add_argument("-d", "--disable", action="store_true", help="force disable")
+    ap.add_argument("-f", "--force", action="store_true",
+                    help="allow disabling the last enabled output")
+    ap.add_argument("-n", "--dry-run", action="store_true", help="print, don't act")
+    ap.add_argument("outputs", nargs="*", help="output names (default: all)")
+    args = ap.parse_args()
+
+    known = outputs()
+    targets = resolve(args.outputs, known) if args.outputs else list(known)
+    if not targets:
+        sys.exit("toggle-outputs: no outputs found")
+
+    def is_enabled(n):
+        return known[n]["enabled"] if n in known else False
+
+    if args.enable:
+        action = "enable"
+    elif args.disable:
+        action = "disable"
+    else:
+        action = "enable" if any(not is_enabled(n) for n in targets) else "disable"
+
+    if action == "enable":
+        todo = [n for n in targets if not is_enabled(n)]
+    else:
+        todo = [n for n in targets if n in known and is_enabled(n)]
+        still_on = [n for n, o in known.items() if o["enabled"] and n not in todo]
+        if todo and not still_on and not args.force:
+            sys.exit("toggle-outputs: refusing to disable every output "
+                     f"({', '.join(todo)}); use -f to do it anyway")
+
+    if not todo:
+        print(f"toggle-outputs: nothing to {action}")
+        return 0
+
+    rc = 0
+    for n in todo:
+        cmd = ["umbriel", "msg", f"output-{action}", n]
+        if args.dry_run:
+            print(" ".join(cmd))
+            continue
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"toggle-outputs: {' '.join(cmd)}: {r.stderr.strip()}", file=sys.stderr)
+            rc = 1
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
