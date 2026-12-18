@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Turn the laptop panel off when an external monitor is connected, and back
+on when it's the only output left.
+
+usage: output-watch [INTERNAL ...]      (default: eDP-1)
+
+Listens to `umbriel subscribe outputs`. Whenever the set of connected
+external outputs changes (and once at startup), it runs:
+    toggle-outputs -d INTERNAL...   if any external output is connected
+    toggle-outputs -e INTERNAL...   if none is
+It does nothing on other output changes, so your manual toggle key still
+works until the next plug or unplug.
+
+Environment:
+    WRITE_LOG=1        log to $XDG_CACHE_HOME/umbriel/output-watch.log
+    TOGGLE_OUTPUTS=..  path to toggle-outputs (default: next to this script,
+                       then $PATH)
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+INTERNAL = sys.argv[1:] or ["eDP-1"]
+WRITE_LOG = os.environ.get("WRITE_LOG", "").strip().lower() not in ("", "0", "false", "no")
+LOG = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
+                   "umbriel", "output-watch.log")
+GIVE_UP_AFTER = 60  # seconds without a connection before exiting (session gone)
+
+
+def log(text):
+    if not WRITE_LOG:
+        return
+    try:
+        os.makedirs(os.path.dirname(LOG), exist_ok=True)
+        with open(LOG, "a") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + text + "\n")
+    except OSError:
+        pass
+
+
+def toggle_cmd():
+    if os.environ.get("TOGGLE_OUTPUTS"):
+        return os.environ["TOGGLE_OUTPUTS"]
+    here = os.path.join(os.path.dirname(os.path.realpath(__file__)), "toggle-outputs")
+    if os.access(here, os.X_OK):
+        return here
+    return shutil.which("toggle-outputs") or "toggle-outputs"
+
+
+def externals(snapshot):
+    outs = snapshot if isinstance(snapshot, list) else (snapshot or {}).get("outputs", [])
+    names = {o.get("name") for o in outs if isinstance(o, dict) and o.get("name")}
+    return frozenset(names - set(INTERNAL))
+
+
+def apply(ext):
+    flag = "-d" if ext else "-e"
+    cmd = [toggle_cmd(), flag, *INTERNAL]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    log(f"externals={sorted(ext)} -> {' '.join(cmd)} rc={r.returncode} "
+        f"{(r.stdout + r.stderr).strip()}")
+
+
+def main():
+    log(f"start, internal={INTERNAL}")
+    last = None
+    lost_since = None
+    while True:
+        proc = subprocess.Popen(["umbriel", "subscribe", "outputs"],
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                text=True)
+        got_any = False
+        for line in proc.stdout:
+            try:
+                msg = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if msg.get("event") != "outputs":
+                continue
+            got_any = True
+            lost_since = None
+            ext = externals(msg.get("data"))
+            if ext != last:
+                apply(ext)
+                last = ext
+        proc.wait()
+
+        # Stream ended: compositor reloading, restarting, or gone.
+        now = time.monotonic()
+        if not got_any:
+            lost_since = lost_since or now
+            if now - lost_since > GIVE_UP_AFTER:
+                log("no connection to umbriel; exiting")
+                return 0
+        log(f"subscription ended (rc={proc.returncode}); reconnecting")
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        pass
