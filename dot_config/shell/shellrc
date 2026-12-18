@@ -288,8 +288,8 @@ function gittag() {
   git tag -a "$VER" -m "$VER" -f
 }
 
-function gitpushtag() {
-  [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nPush tag VERSION to origin\n' "$0"; return; }
+function __gitpushtag() {
+  [ "$1" != "__internal__" ] && return
   VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
   git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
@@ -298,7 +298,7 @@ function gittagpush() {
   [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nTag repo to VERSION and push to origin\n' "$0"; return; }
   VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
   gittag "$VER"
-  gitpushtag "$VER"
+  __gitpushtag __internal__ "$VER"
 }
 
 function gitbump() {
