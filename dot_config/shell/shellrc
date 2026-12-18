@@ -290,6 +290,7 @@ function gittag() {
 
 function __gitpushtag() {
   [ "$1" != "__internal__" ] && return
+  shift
   VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
   git push origin HEAD && git push origin refs/tags/"$VER" -f
 }
