@@ -1,0 +1,14 @@
+# agent-tmux configuration (bash). The commented values are the defaults.
+
+# Directories searched for git repos (a directory with .git, or a .git file
+# for worktrees and submodules). Repos inside a repo aren't listed.
+# project_dirs=("$HOME/src")
+
+# How many levels below each project_dirs entry a repo may be
+# project_max_depth=4
+
+# Options for agent, before the workspace, e.g. (--claude) or (--pi --web)
+# agent_args=()
+
+project_dirs=("$HOME/Projects")   # your directories
+project_max_depth=5               # how deep below each to look
