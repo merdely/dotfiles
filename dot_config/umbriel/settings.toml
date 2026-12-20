@@ -13,6 +13,13 @@ refocus_raises = false # Refocused windows (workspace/output switches, unfocusin
 
 [input.touch]
 enabled = true
+tap = true
+natural_scroll = false
+# accel_profile = "adaptive"
+scroll_factor = 3.0
+disable_while_typing = true
+scroll_method = "two_finger"
+click_method = "clickfinger"
 
 [input.touchpad.gestures.four_finger]
 up = "overview"
