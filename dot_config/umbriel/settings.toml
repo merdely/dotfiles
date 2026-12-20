@@ -25,6 +25,13 @@ click_method = "clickfinger"
 up = "overview"
 down = "overview_spread"
 
+[input.mouse]
+natural_scroll = false
+left_handed = false
+accel_profile = "adaptive"
+scroll_factor = 2.0
+scroll_button = "MouseMiddle"
+
 [keybinds]
 
 # Scratchpads
