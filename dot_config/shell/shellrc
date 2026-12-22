@@ -176,7 +176,7 @@ GPG_TTY=$(tty)
 VIRSH_DEFAULT_CONNECT_URI=qemu:///system
 ANSIBLE_NOCOWS=1  # Don't use cowsay with ansible, even if installed
 export GPG_TTY VIRSH_DEFAULT_CONNECT_URI ANSIBLE_NOCOWS
-alias remain='tmux -f "$HOME"/.config/tmux/tmux.conf.remain new-session -A -s main'
+alias remain='tmux -f "$HOME"/.config/tmux/remain.conf new-session -A -s main'
 if [[ "${SSH_CLIENT%% *}" == "192.168.25.38" || "${SSH_CLIENT%% *}" == "192.168.25.38" ]]; then
   alias remain='echo SSH to carme'
 fi
