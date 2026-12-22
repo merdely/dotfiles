@@ -20,6 +20,11 @@ focus_at_startup = true
 # "Mod+Ctrl+O" = "spawn bash \"pgrep -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' && pkill -u $LOGNAME -f -- '^/usr/bin/imv-wayland -i outlook-help' || imv -i outlook-help -W 820 -H 1110 ~/Pictures/'Outlook Keybinds.png'\""
 
 [[window_rule]]
+match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|foot|kitty|org[.]kde[.]ksshaskpass)"
+match.at_startup = true
+default_output = "DP-6"
+
+[[window_rule]]
 match.app_id = "^(librewolf|firefox)"
 match.at_startup = true
 default_output = "DP-7"
