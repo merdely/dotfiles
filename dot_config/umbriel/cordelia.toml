@@ -1,7 +1,10 @@
 # vim: ft=toml :
 
-[general]
-autostart = ["\"$HOME\"/.config/umbriel/output-watch"]
+# [general]
+# autostart = ["\"$HOME\"/.config/umbriel/output-watch"]
+
+[output.DP-6]
+focus_at_startup = true
 
 [keybinds]
 "Mod+Ctrl+P" = "spawn \"$HOME\"/.config/umbriel/toggle-outputs eDP-1"
