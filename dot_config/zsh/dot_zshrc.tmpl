@@ -119,6 +119,9 @@ __shell_specific() {
   elif [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
     . /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   fi
+
+  # Directory aliases
+  hash -d o=$XDG_DATA_HOME/agent-sandbox/outputs
 }
 
 [ -r "$HOME"/.config/shell/shellrc ] && . "$HOME"/.config/shell/shellrc
