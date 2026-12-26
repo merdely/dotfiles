@@ -22,9 +22,111 @@ position = [1920, 0]
 # match.at_startup = true
 # default_output = "DP-1"
 
+[layout.scrolling]
+default_extent_fraction = 0.333
+
+[[window_rule]]
+match.app_id="^virt-manager$"
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^(librewolf|firefox|code-oss|chromium|com[.]notion[.]app[.]desktop[.]notion|fr[.]handbrake[.]ghb|FreeTube|io[.]github[.]celluloid_player[.]Celluloid|io[.]github[.]ungoogled_software[.]ungoogled_chromium|gimp|labwc|LM Studio|obsidian|vlc|Tor Browser)"
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|foot|kitty)"
+match.at_startup = true
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "signal"
+default_scratchpad = "signal"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "logseq"
+default_scratchpad = "logseq"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "Bitwarden"
+default_scratchpad = "bitwarden"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "^dev[.]duxlabs[.]calendar$"
+default_scratchpad = "calendar"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "nectarlink"
+default_scratchpad = "sms"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "librewolf-media"
+default_scratchpad = "media"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "librewolf-grey.webapp-.*"
+default_scratchpad = "cameras"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "term-agent"
+default_scratchpad = "term-agent"
+default_floating = true
+default_floating_size = { width = 0.50, height = 0.90 }
+
 [[window_rule]]
 match.app_id = "term-scratchpad"
 default_scratchpad = "term"
 default_floating = true
-default_floating_size = { width = 0.40, height = 0.90 }
+default_floating_size = { width = 0.50, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "htop"
+default_scratchpad = "htop"
+default_floating = true
+default_floating_size = { width = 0.50, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "btop"
+default_scratchpad = "btop"
+default_floating = true
+default_floating_size = { width = 0.50, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "nvtop"
+default_scratchpad = "nvtop"
+default_floating = true
+default_floating_size = { width = 0.50, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "termfm"
+default_scratchpad = "termfm"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[window_rule]]
+match.app_id = "^(dev[.]noctalia[.]luciole|dev[.].duxlabs[.]dfiles)$"
+default_scratchpad = "guifm"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.90 }
+
+[[scratchpad]]
+name = "help_mercury"
+spawn_when_empty = "~/.config/umbriel/imv.sh --width 60 -w umbriel_help -r -n keymap_super.svg ~/Pictures/umbriel_help/*.svg"
+hide_when_empty = true
+
+[keybinds]
+"Mod+Shift+Slash" = "spawn umbriel msg scratchpad-toggle help_mercury"
 

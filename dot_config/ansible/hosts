@@ -4,6 +4,87 @@
 # ---
 # ansible_connection: localhost
 
+all:
+  vars:
+    password_type: default
+
+remote_becomepass:
+  vars:
+    password_type: remote
+  hosts:
+    sedna:
+    eris:
+
+arch:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  hosts:
+    mercury:
+    dia:
+    neptune:
+    cordelia:
+
+arm:
+  hosts:
+    carme:
+    metis:
+    tarvos:
+    elara:
+    neso:
+    pluto:
+
+darwin:
+  vars:
+    ansible_python_interpreter: /opt/homebrew/bin/python3
+    ansible_remote_tmp: /tmp/.ansible-mike/tmp
+  hosts:
+    venus:
+
+debian:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  hosts:
+    tarvos:
+    earth:
+    jupiter:
+    saturn:
+    dia:
+    pluto:
+    ceres:
+    sedna:
+    atlas:
+    ariel:
+    elara:
+    neso:
+
+linux:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  hosts:
+    carme:
+    metis:
+    tarvos:
+    mercury:
+    earth:
+    jupiter:
+    saturn:
+    dia:
+    neptune:
+    cordelia:
+    pluto:
+    ceres:
+    sedna:
+    atlas:
+    ariel:
+    elara:
+    neso:
+
+openbsd:
+  vars:
+    ansible_python_interpreter: /usr/local/bin/python3
+  hosts:
+    eris:
+
 atuin:
   hosts:
     mercury:
@@ -55,8 +136,6 @@ chezmoi:
     metis:
     tarvos:
       chezmoi: $HOME/.local/bin/chezmoi
-    # sinope:
-    #   chezmoi: $HOME/.local/bin/chezmoi
   vars:
     chezmoi: chezmoi
 
@@ -65,9 +144,10 @@ chezmoi_ro:
     carme:
     metis:
     tarvos:
-    # sinope:
 
-rpi:
+proxmox:
   hosts:
-    pandia:
-      ansible_python_interpreter: /usr/bin/python3
+    atlas:
+    ariel:
+    elara:
+    neso:
