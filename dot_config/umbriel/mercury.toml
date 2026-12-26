@@ -1,9 +1,11 @@
 [output.eDP-1]
-mode="1920x1080"
 position = [0, 0]
+mode = "1920x1080@144"
 
 [output.HDMI-A-1]
 focus_at_startup = true
+position = [1920, 0]
+mode = "3400x1400@100"
 # scale = 0.75
 
 # [output.HDMI-A-1]
