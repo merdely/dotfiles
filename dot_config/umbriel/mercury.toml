@@ -22,8 +22,14 @@ position = [1920, 0]
 # match.at_startup = true
 # default_output = "DP-1"
 
-[layout.scrolling]
-default_extent_fraction = 0.333
+# [layout.scrolling]
+# default_extent_fraction = 0.3333333
+
+[layout]
+extent_presets = [0.25, 0.5, 0.75, 1.00]
+
+[output.HDMI-A-1.layout.scrolling]
+default_extent_fraction = 0.25
 
 [[window_rule]]
 match.app_id="^virt-manager$"
@@ -129,4 +135,4 @@ hide_when_empty = true
 
 [keybinds]
 "Mod+Shift+Slash" = "spawn umbriel msg scratchpad-toggle help_mercury"
-
+"Mod+Ctrl+C" = "spawn umbriel msg window-set-primary-extent 0.6; umbriel msg window-set-secondary-extent 0.9; sleep .1; umbriel msg window-center"  # label: center window
