@@ -1,11 +1,11 @@
 [output.eDP-1]
 position = [0, 0]
-mode = "1920x1080@144"
+# mode = "1920x1080@144"
 
 [output.HDMI-A-1]
 focus_at_startup = true
 position = [1920, 0]
-mode = "3400x1400@100"
+# mode = "3400x1400@100"
 # scale = 0.75
 
 # [output.HDMI-A-1]
@@ -21,4 +21,10 @@ mode = "3400x1400@100"
 # match.app_id = "^(librewolf|firefox)"
 # match.at_startup = true
 # default_output = "DP-1"
+
+[[window_rule]]
+match.app_id = "term-scratchpad"
+default_scratchpad = "term"
+default_floating = true
+default_floating_size = { width = 0.40, height = 0.90 }
 
