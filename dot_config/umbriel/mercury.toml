@@ -40,9 +40,15 @@ match.app_id = "^(librewolf|firefox|code-oss|chromium|com[.]notion[.]app[.]deskt
 default_maximize = false
 
 [[window_rule]]
+match.app_id = "^(librewolf|firefox|chromium|io[.]github[.]ungoogled_software[.]ungoogled_chromium|Tor Browser)"
+default_maximize = false
+default_scolling_extent = 0.5
+
+[[window_rule]]
 match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|foot|kitty)"
 match.at_startup = true
 default_maximize = false
+default_scolling_extent = 0.5
 
 [[window_rule]]
 match.app_id = "signal"
