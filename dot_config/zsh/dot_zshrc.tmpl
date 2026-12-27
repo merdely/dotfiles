@@ -120,8 +120,8 @@ __shell_specific() {
     . /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   fi
 
-  # Directory aliases
-  hash -d o=$XDG_DATA_HOME/agent-sandbox/output
+  # Handle project directories
+  eval "$(agent --zsh)"
 }
 
 [ -r "$HOME"/.config/shell/shellrc ] && . "$HOME"/.config/shell/shellrc
