@@ -121,7 +121,7 @@ __shell_specific() {
   fi
 
   # Handle project directories
-  eval "$(agent --zsh)"
+  command -v agent &>/dev/null && eval "$(agent --zsh)"
 }
 
 [ -r "$HOME"/.config/shell/shellrc ] && . "$HOME"/.config/shell/shellrc
