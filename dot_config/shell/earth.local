@@ -48,6 +48,8 @@ fi
 # shellcheck disable=2154
 alias update_latest='e=$(mktemp);o=/srv/www/html/latest_versions/latest_versions.json; /usr/bin/flock -n $HOME/.cache/flock/info2mqtt_latest_json /srv/scripts/bin/info2mqtt -qjN latest > $o.new 2> $e; [ -s "$o.new" ] && mv "$o.new" "$o"; cat $e; rm -f $e $o.new; unset e o'
 
+alias vcheck_check='docker exec -it naemon /etc/naemon/conf.d/checks/vcheck_check -settings /etc/naemon/conf.d/vcheck_check/vcheck_check.conf'
+
 #alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
 #alias vc='vcheck'
 #alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -v -o /var/lib/vcheck/all.json all'
