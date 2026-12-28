@@ -61,13 +61,13 @@ alias update_latest='e=$(mktemp);o=/srv/www/html/latest_versions/latest_versions
 # alias vif='sudoedit /srv/docker/forgejo/data/custom/conf/app.ini'
 alias vif='sudoedit /ext/forgejo/data/custom/conf/app.ini'
 
-alias suvcheck='sudo su - -s /bin/bash vcheck'
-alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
-alias vc='vcheck'
-alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vr='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote_apps'
-alias vl='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L latest'
-alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
+# alias suvcheck='sudo su - -s /bin/bash vcheck'
+# alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
+# alias vc='vcheck'
+# alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vr='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote_apps'
+# alias vl='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L latest'
+# alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
 
 alias garage='docker exec garage /garage'
 

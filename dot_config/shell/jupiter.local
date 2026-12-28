@@ -51,13 +51,13 @@ alias mariadb-dump="docker exec -it -u mysql mysql mariadb-dump"
 alias pa='docker exec -it ytdlp-shell /home/mike/bin/ytdl.py --print-album'
 alias ytdl.py='docker exec -it ytdlp-shell /home/mike/bin/ytdl.py'
 
-alias suvcheck='sudo su - -s /bin/bash vcheck'
-alias sudockuser='sudo su - -s /bin/bash dockuser'
+# alias suvcheck='sudo su - -s /bin/bash vcheck'
+# alias sudockuser='sudo su - -s /bin/bash dockuser'
 
-alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
-alias vc='vcheck'
-alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
+# alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
+# alias vc='vcheck'
+# alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
 
 alias ytdlpshell='docker exec -it ytdlp-shell bash -l'
 alias ytdlpsh=ytdlpshell

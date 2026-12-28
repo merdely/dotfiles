@@ -16,10 +16,10 @@ alias archarmbuild='ssh -t earth docker exec -it archarmbuild bash -l'
 
 alias remain='echo SSH to carme'
 
-alias suvcheck='sudo su - -s /bin/bash vcheck'
-alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
-alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
+# alias suvcheck='sudo su - -s /bin/bash vcheck'
+# alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
+# alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
 
 if [[ "$EDITOR" == nvim ]]; then
   alias lazyvim='env NVIM_APPNAME=nvim-lazyvim nvim'
@@ -71,7 +71,7 @@ alias a_upg='repo-package --host earth,jupiter,tarvos,io,saturn,ceres,pluto --up
 alias a_rs='for h in earth jupiter tarvos io saturn ceres pluto; do ssh "$h" "~/.local/bin/atuin daemon restart"; done'
 alias c_upg='repo-package --host earth,jupiter,tarvos,io,saturn,ceres,pluto --upgrade chezmoi'
 # shellcheck disable=2154
-alias pipx_upgrade='for f in mercury earth jupiter io pluto ceres; do echo "$f"; ssh root@"$f" pipx upgrade-all --global --include-injected; ssh root@"$f" su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all certbot; done'
+alias pipx_upgrade='for f in mercury earth jupiter io pluto ceres; do echo "$f"; ssh root@"$f" pipx upgrade-all --global --include-injected; done'
 
 export PODMAN_COMPOSE_WARNING_LOGS=false
 
