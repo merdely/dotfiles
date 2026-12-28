@@ -148,12 +148,12 @@ if "${USE_PODMAN:-false}"; then
   alias caddylogs='sudo machinectl shell docker@ /bin/podman logs -f caddy --since 1m'
 fi
 
-alias vc='ssh ceres   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vp='ssh pluto   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias ve='ssh earth   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vre='ssh earth  sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote-apps'
-alias vj='ssh jupiter sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vm='ssh mercury sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vc='ssh ceres   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vp='ssh pluto   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias ve='ssh earth   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vre='ssh earth  sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote-apps'
+# alias vj='ssh jupiter sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vm='ssh mercury sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias pce='ssh -t earth docker exec -it arcane-shell pull_container'
 alias pcj='ssh -t jupiter docker exec -it arcane-shell pull_container'
 alias pc='docker exec -it arcane-shell pull_container'
