@@ -6,7 +6,7 @@
 # This file is meant to be included in ~/.bashrc, ~/.kshrc, and ~/.config/zsh/.zshrc with:
 # [ -r "$HOME"/.config/shell/shellrc ] && . "$HOME"/.config/shell/shellrc
 
-# shellcheck disable=SC1091
+# shellcheck disable=1091
 [[ -e "$XDG_CONFIG_HOME"/shell/pre.profile.local ]] && . "$XDG_CONFIG_HOME"/shell/pre.profile.local
 
 export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -126,7 +126,8 @@ alias d='docker compose'
 alias docker_up='for f in /srv/docker/{caddy,postgres,forgejo,pangolin,authentik,authelia}/compose.yaml /srv/docker/*/compose.yaml; do [ ! -r "$f" ] && continue; docker compose -f "$f" up -d; done'
 alias docker_down='for f in /srv/docker/*/compose.yaml; do docker compose -f "$f" down; done'
 alias docker_top='watch "docker ps --format \"table {{.Names}}\t{{.Image}}\t{{.Command}}\t{{.RunningFor}}\t{{.Status}}\""'
-alias docker_ps='docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Command}}\t{{.RunningFor}}\t{{.Status}}"'
+# shellcheck disable=2154
+alias docker_ps='docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Command}}\t{{.RunningFor}}\t{{.Status}}" | { IFS= read -r header; printf "%s\n" "$header"; sort; }'
 alias caddy='docker exec caddy caddy'
 alias caddyreload='docker exec caddy caddy reload --config /etc/caddy/Caddyfile --address 127.0.0.1:2019'
 alias caddycheck='docker exec caddy caddy validate -c /etc/caddy/Caddyfile'
@@ -148,19 +149,11 @@ if "${USE_PODMAN:-false}"; then
   alias caddylogs='sudo machinectl shell docker@ /bin/podman logs -f caddy --since 1m'
 fi
 
-# alias vc='ssh ceres   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-# alias vp='ssh pluto   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-# alias ve='ssh earth   sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-# alias vre='ssh earth  sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L remote-apps'
-# alias vj='ssh jupiter sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-# alias vm='ssh mercury sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
 alias pce='ssh -t earth docker exec -it arcane-shell pull_container'
 alias pcj='ssh -t jupiter docker exec -it arcane-shell pull_container'
 alias pc='docker exec -it arcane-shell pull_container'
 
 alias c='chezmoi'
-# shellcheck disable=2139
-# alias c_up='ansible chezmoi -l !'"$(hostname)"' -oa "{{chezmoi}} --error-on-conflict update";ansible chezmoi_ro -oa "~/.local/bin/sync_home"'
 alias chezmoi_updates='ansible chezmoi -oa "{{chezmoi}} update";ansible chezmoi_ro -oa "~/.local/bin/sync_home"'
 alias c_re='(cd;chezmoi re-add $(chezmoi status | awk "/^MM[[:space:]]/{sub(/^MM[[:space:]]+/,\"\");print}"))'
 bashp=$(command -v bash)
