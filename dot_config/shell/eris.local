@@ -10,3 +10,4 @@ uu=0:uR=0:un=0:gu=0:gR=0:gn=0:lc=0:lm=0:da=0:in=0:bl=0:hd=0:lp=0"
 # alias ls='eza --group-directories-first'
 alias ls='eza'
 alias vi='nvim'
+alias doas='sudo'
