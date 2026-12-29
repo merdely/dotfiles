@@ -9,12 +9,12 @@ alias cat=batcat
 
 alias dmesg='sudo dmesg'
 
-alias suvcheck='sudo su - -s /bin/bash vcheck'
-alias sudockuser='sudo su - -s /bin/bash dockuser'
+# alias suvcheck='sudo su - -s /bin/bash vcheck'
+# alias sudockuser='sudo su - -s /bin/bash dockuser'
 
-alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
-alias vc='vcheck'
-alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
-alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
+# alias vcheck='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck'
+# alias vc='vcheck'
+# alias v='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -L all'
+# alias vd='sudo su - -s /bin/bash vcheck -- /srv/scripts/bin/vcheck -D -L all'
 
 unset COMPOSE_FILE
