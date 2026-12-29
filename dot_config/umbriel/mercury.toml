@@ -142,4 +142,4 @@ hide_when_empty = true
 [keybinds]
 "Mod+Shift+Slash" = "spawn umbriel msg scratchpad-toggle help_mercury"
 "Mod+Ctrl+C" = "spawn umbriel msg window-set-primary-extent 0.6; umbriel msg window-set-secondary-extent 0.9; sleep .1; umbriel msg window-center"  # label: center window
-"Mod+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' && pkill -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' || rofi-rbw --use-notify-send --selector-args=\\\"-theme-str 'window { width: 1200px; }'\\\"\""
+"Mod+Semicolon" = "spawn bash -c \"pgrep -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' && pkill -u $LOGNAME -f '^(/?.*[p]ython .*)?[r]ofi(-rbw| -markup-rows -dmenu)' || rofi-rbw --use-notify-send --selector-args=\\\"-theme-str 'window { width: 1100px; }'\\\"\""
