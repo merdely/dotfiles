@@ -294,7 +294,7 @@ function fixsock() {
 }
 
 __gitver() {
-  local ver=""
+  local ver="" first=""
   if [ -z "$1" ] && [ -r ./Dockerfile ]; then
     if grep -Eq "^[[:space:]]*ARG CONTAINER_VERSION=" ./Dockerfile; then
       ver=$(awk -F= '/^[[:space:]]*ARG CONTAINER_VERSION=/{print $2}' ./Dockerfile)
@@ -302,8 +302,8 @@ __gitver() {
   fi
   { [ -z "$ver" ] && [ -z "$1" ] ; } && return 1
   [ -z "$ver" ] && ver=$1
-  FIRST=$(echo "$ver" | cut -b1)
-  [[ "$FIRST" != "v" ]] && ver=v$ver
+  first=$(echo "$ver" | cut -b1)
+  [[ "$first" != "v" ]] && ver=v$ver
   echo "$ver"
 }
 
@@ -323,16 +323,27 @@ function __gitpushtag() {
   local ver=""
   [ "$1" != "__internal__" ] && return
   shift
+  [ "$1" = "-n" ] && { dryrun=true ; shift ; }
   ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
-  git push origin HEAD && git push origin refs/tags/"$ver" -f
+  if ! "$dryrun"; then
+    git push origin HEAD && git push origin refs/tags/"$ver" -f
+  else
+    echo git push origin HEAD && git push origin refs/tags/"$ver" -f
+  fi
 }
 
 function gittagpush() {
-  local ver=""
+  local ver="" dryrun=false
   [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nTag repo to VERSION and push to origin\n' "$0"; return; }
+  [ "$1" = "-n" ] && { dryrun=true ; shift ; }
   ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
-  gittag "$ver"
-  __gitpushtag __internal__ "$ver"
+  if ! "$dryrun"; then
+    gittag "$ver"
+    __gitpushtag __internal__ "$ver"
+  else
+    gittag -n "$ver"
+    __gitpushtag __internal__ -n "$ver"
+  fi
 }
 
 function gitbump() {
