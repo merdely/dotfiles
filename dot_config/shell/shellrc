@@ -307,9 +307,15 @@ __gitver() {
 }
 
 function gittag() {
+  local dryrun=false
   [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nTag a repo to VERSION\n' "$0"; return; }
+  [ "$1" = "-n" ] && { dryrun=true ; shift ; }
   VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
-  git tag -a "$VER" -m "$VER" -f
+  if ! "$dryrun"; then
+    git tag -a "$VER" -m "$VER" -f
+  else
+    echo git tag -a "$VER" -m "$VER" -f
+  fi
 }
 
 function __gitpushtag() {
