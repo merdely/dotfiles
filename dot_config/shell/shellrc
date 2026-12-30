@@ -253,23 +253,36 @@ export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 
 # Keep ~/.ssh/ssh-auth.sock pointing at a live agent. tmux always uses that path
 # (see tmux.conf), so existing panes follow the link when it is re-pointed.
+# A socket can exist but be dead (suspended client, ControlMaster opened without
+# an agent), so ask it. ssh-add prints to stdout only if the agent answered; its
+# exit code is 1 for both a dead agent and one without keys.
+__agent_ok() {
+  [[ -S "$1" && -n "$(SSH_AUTH_SOCK=$1 timeout 1 ssh-add -l 2>/dev/null)" ]]
+}
+_link="$HOME"/.ssh/ssh-auth.sock
 unset SSH_AUTH_SOCK_OLD
-if [[ -n "$SSH_CONNECTION" && -S "$SSH_AUTH_SOCK" && "$SSH_AUTH_SOCK" != "$HOME"/.ssh/ssh-auth.sock ]]; then
+if [[ -n "$SSH_CONNECTION" && "$SSH_AUTH_SOCK" != "$_link" ]] && __agent_ok "$SSH_AUTH_SOCK"; then
   # SSH login with a forwarded agent: take over the link. ~/.logout restores the old one
-  if [[ "$(readlink "$HOME"/.ssh/ssh-auth.sock 2>/dev/null)" != "$SSH_AUTH_SOCK" ]]; then
-    [[ -S "$HOME"/.ssh/ssh-auth.sock ]] && SSH_AUTH_SOCK_OLD=$(readlink -f "$HOME"/.ssh/ssh-auth.sock)
-    ln -sfn "$SSH_AUTH_SOCK" "$HOME"/.ssh/ssh-auth.sock
+  if [[ "$(readlink "$_link" 2>/dev/null)" != "$SSH_AUTH_SOCK" ]]; then
+    [[ -S "$_link" ]] && SSH_AUTH_SOCK_OLD=$(readlink -f "$_link")
+    ln -sfn "$SSH_AUTH_SOCK" "$_link"
   fi
-elif [[ ! -S "$HOME"/.ssh/ssh-auth.sock ]]; then
-  # Link is missing or its session is gone: fall back to an agent on this machine
-  for _sock in "$SSH_AUTH_SOCK" "$XDG_RUNTIME_DIR"/ssh-agent.socket "$HOME"/.ssh/agent/local-ssh-agent; do
-    if [[ -S "$_sock" ]]; then
-      ln -sfn "$_sock" "$HOME"/.ssh/ssh-auth.sock
-      break
-    fi
-  done
-  unset _sock
+else
+  if ! __agent_ok "$_link"; then
+    # Link is missing or its session is gone: fall back to an agent on this machine
+    for _sock in "$SSH_AUTH_SOCK" "$XDG_RUNTIME_DIR"/ssh-agent.socket "$HOME"/.ssh/agent/local-ssh-agent; do
+      if [[ "$_sock" != "$_link" ]] && __agent_ok "$_sock"; then
+        ln -sfn "$_sock" "$_link"
+        break
+      fi
+    done
+  fi
+  # This shell has no working agent of its own (e.g. none was forwarded): use the link
+  if [[ "$SSH_AUTH_SOCK" != "$_link" ]] && ! __agent_ok "$SSH_AUTH_SOCK" && __agent_ok "$_link"; then
+    export SSH_AUTH_SOCK="$_link"
+  fi
 fi
+unset _link _sock
 
 __gitver() {
   if [ -z "$1" ] && [ -r ./Dockerfile ]; then
