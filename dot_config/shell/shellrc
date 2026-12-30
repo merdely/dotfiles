@@ -301,6 +301,7 @@ __gitver() {
   fi
   { [ -z "$VER" ] && [ -z "$1" ] ; } && return 1
   [ -z "$VER" ] && VER=$1
+  echo "\$1=$1" 2>&1
   FIRST=$(echo "$VER" | cut -b1)
   [[ "$FIRST" != "v" ]] && VER=v$VER
   echo "$VER"
