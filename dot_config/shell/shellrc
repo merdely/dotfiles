@@ -328,7 +328,7 @@ function __gitpushtag() {
   if ! "$dryrun"; then
     git push origin HEAD && git push origin refs/tags/"$ver" -f
   else
-    echo git push origin HEAD && git push origin refs/tags/"$ver" -f
+    echo "git push origin HEAD && git push origin refs/tags/$ver -f"
   fi
 }
 
