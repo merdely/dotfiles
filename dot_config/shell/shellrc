@@ -269,8 +269,10 @@ if [[ -n "$SSH_CONNECTION" && "$SSH_AUTH_SOCK" != "$_link" ]] && __agent_ok "$SS
   fi
 else
   if ! __agent_ok "$_link"; then
-    # Link is missing or its session is gone: fall back to an agent on this machine
-    for _sock in "$SSH_AUTH_SOCK" "$XDG_RUNTIME_DIR"/ssh-agent.socket "$HOME"/.ssh/agent/local-ssh-agent; do
+    # Link is missing or its session is gone: fall back to an agent on this machine,
+    # then to one forwarded by another SSH session
+    for _sock in "$SSH_AUTH_SOCK" "$XDG_RUNTIME_DIR"/ssh-agent.socket "$HOME"/.ssh/agent/local-ssh-agent \
+      $(find "$HOME"/.ssh/agent -name 's.*.sshd.*' -type s 2>/dev/null); do
       if [[ "$_sock" != "$_link" ]] && __agent_ok "$_sock"; then
         ln -sfn "$_sock" "$_link"
         break
@@ -283,6 +285,13 @@ else
   fi
 fi
 unset _link _sock
+
+# A script can't change this shell's environment, so switch to the link afterwards
+function fixsock() {
+  SSH_AUTH_SOCK="$HOME"/.ssh/ssh-auth.sock command fixsock "$@" || return
+  __agent_ok "$HOME"/.ssh/ssh-auth.sock && export SSH_AUTH_SOCK="$HOME"/.ssh/ssh-auth.sock
+  return 0
+}
 
 __gitver() {
   if [ -z "$1" ] && [ -r ./Dockerfile ]; then
