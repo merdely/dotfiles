@@ -294,43 +294,45 @@ function fixsock() {
 }
 
 __gitver() {
+  local ver=""
   if [ -z "$1" ] && [ -r ./Dockerfile ]; then
     if grep -Eq "^[[:space:]]*ARG CONTAINER_VERSION=" ./Dockerfile; then
-      VER=$(awk -F= '/^[[:space:]]*ARG CONTAINER_VERSION=/{print $2}' ./Dockerfile)
+      ver=$(awk -F= '/^[[:space:]]*ARG CONTAINER_VERSION=/{print $2}' ./Dockerfile)
     fi
   fi
-  { [ -z "$VER" ] && [ -z "$1" ] ; } && return 1
-  [ -z "$VER" ] && VER=$1
-  echo "\$1=$1" 2>&1
-  FIRST=$(echo "$VER" | cut -b1)
-  [[ "$FIRST" != "v" ]] && VER=v$VER
-  echo "$VER"
+  { [ -z "$ver" ] && [ -z "$1" ] ; } && return 1
+  [ -z "$ver" ] && ver=$1
+  FIRST=$(echo "$ver" | cut -b1)
+  [[ "$FIRST" != "v" ]] && ver=v$ver
+  echo "$ver"
 }
 
 function gittag() {
-  local dryrun=false
+  local ver="" dryrun=false
   [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nTag a repo to VERSION\n' "$0"; return; }
   [ "$1" = "-n" ] && { dryrun=true ; shift ; }
-  VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
+  ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
   if ! "$dryrun"; then
-    git tag -a "$VER" -m "$VER" -f
+    git tag -a "$ver" -m "$ver" -f
   else
-    echo git tag -a "$VER" -m "$VER" -f
+    echo git tag -a "$ver" -m "$ver" -f
   fi
 }
 
 function __gitpushtag() {
+  local ver=""
   [ "$1" != "__internal__" ] && return
   shift
-  VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
-  git push origin HEAD && git push origin refs/tags/"$VER" -f
+  ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
+  git push origin HEAD && git push origin refs/tags/"$ver" -f
 }
 
 function gittagpush() {
+  local ver=""
   [ "$1" = "-h" ] && { printf 'usage: %s VERSION\nTag repo to VERSION and push to origin\n' "$0"; return; }
-  VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
-  gittag "$VER"
-  __gitpushtag __internal__ "$VER"
+  ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
+  gittag "$ver"
+  __gitpushtag __internal__ "$ver"
 }
 
 function gitbump() {
