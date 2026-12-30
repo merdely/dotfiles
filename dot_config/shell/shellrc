@@ -347,13 +347,20 @@ function gittagpush() {
 }
 
 function gitbump() {
-  [ "$1" = "-v" ] && { printf 'usage: %s VERSION\nCommit, tag VERSION, and push to origin\n' "$0"; return; }
-  VER=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
+  local ver="" msg="" dryrun=false
+  [ "$1" = "-v" ] && { printf 'usage: %s \nCommit, tag VERSION, and push to origin\n' "$0"; return; }
+  [ "$1" = "-n" ] && { dryrun=true ; shift ; }
+  ver=$(__gitver "$1") || { echo "usage: $0 VERSION" ; return 1 ; }
   [ -n "$2" ] && shift
-  MSG="chore: bump version to $VER"
-  [ -n "$2" ] && MSG="$*"
-  git commit -am "${MSG:-chore}"
-  gittagpush "$VER"
+  msg="chore: bump version to $ver"
+  [ -n "$2" ] && msg="$*"
+  if ! "$dryrun"; then
+    git commit -am "${msg:-chore}"
+    gittagpush "$ver"
+  else
+    echo git commit -am "${msg:-chore}"
+    gittagpush -n "$ver"
+  fi
 }
 
 if [[ "$ID" == arch || "$ID_LIKE" == *arch* ]]; then
