@@ -42,7 +42,7 @@ scroll_button = "MouseMiddle"
 "Mod+Shift+X" = "spawn umbriel msg scratchpad-toggle cameras"
 "Mod+Shift+C" = "spawn umbriel msg scratchpad-toggle calculator"
 "Mod+Shift+O" = "spawn umbriel msg scratchpad-toggle calendar"
-"Mod+Shift+Backslash" = "spawn umbriel msg scratchpad-toggle term-agent"
+# "Mod+Shift+Backslash" = "spawn umbriel msg scratchpad-toggle term-agent"
 "Mod+Shift+M" = "spawn umbriel msg scratchpad-toggle btop"
 "Mod+Ctrl+M" = "spawn umbriel msg scratchpad-toggle media"
 "Mod+Shift+Semicolon" = "spawn \"$HOME\"/.config/umbriel/toggle-scratchpad"
@@ -337,16 +337,16 @@ default_scratchpad = "cameras"
 default_floating = true
 default_floating_size = { width = 0.90, height = 0.90 }
 
-[[scratchpad]]
-name = "term-agent"
-spawn_when_empty = "gtk-launch term-agent.desktop"
-hide_when_empty = true
+# [[scratchpad]]
+# name = "term-agent"
+# spawn_when_empty = "gtk-launch term-agent.desktop"
+# hide_when_empty = true
 
-[[window_rule]]
-match.app_id = "term-agent"
-default_scratchpad = "term-agent"
-default_floating = true
-default_floating_size = { width = 0.90, height = 0.90 }
+# [[window_rule]]
+# match.app_id = "term-agent"
+# default_scratchpad = "term-agent"
+# default_floating = true
+# default_floating_size = { width = 0.90, height = 0.90 }
 
 [[scratchpad]]
 name = "term"
