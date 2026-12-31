@@ -1,16 +1,16 @@
 [output.eDP-1]
-enabled = false
-# position = [0, 0]
+enabled = true
+position = [0, 0]
 # mode = "1920x1080@144"
 
 [output.HDMI-A-1]
 focus_at_startup = true
-position = [0, 260]
+position = [1920, 260]
 # mode = "3400x1400@100"
 # scale = 0.75
 
 [output.DP-1]
-position = [3440,0]
+position = [5360,0]
 transform = "90"
 scale = 0.80
 
