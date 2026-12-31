@@ -98,11 +98,11 @@ default_scratchpad = "cameras"
 default_floating = true
 default_floating_size = { width = 0.60, height = 0.90 }
 
-[[window_rule]]
-match.app_id = "term-agent"
-default_scratchpad = "term-agent"
-default_floating = true
-default_floating_size = { width = 0.50, height = 0.90 }
+# [[window_rule]]
+# match.app_id = "term-agent"
+# default_scratchpad = "term-agent"
+# default_floating = true
+# default_floating_size = { width = 0.50, height = 0.90 }
 
 [[window_rule]]
 match.app_id = "term-scratchpad"
