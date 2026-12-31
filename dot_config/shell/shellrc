@@ -264,6 +264,7 @@ unset SSH_AUTH_SOCK_OLD
 if [[ -n "$SSH_CONNECTION" && "$SSH_AUTH_SOCK" != "$_link" ]] && __agent_ok "$SSH_AUTH_SOCK"; then
   # SSH login with a forwarded agent: take over the link. ~/.logout restores the old one
   if [[ "$(readlink "$_link" 2>/dev/null)" != "$SSH_AUTH_SOCK" ]]; then
+    # shellcheck disable=2034
     [[ -S "$_link" ]] && SSH_AUTH_SOCK_OLD=$(readlink -f "$_link")
     ln -sfn "$SSH_AUTH_SOCK" "$_link"
   fi
