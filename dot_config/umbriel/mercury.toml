@@ -1,5 +1,5 @@
 [output.eDP-1]
-enabled = true
+enabled = false
 position = [0, 0]
 # mode = "1920x1080@144"
 
