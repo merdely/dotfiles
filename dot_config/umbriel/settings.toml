@@ -135,10 +135,10 @@ scroll_button = "MouseMiddle"
 "XF86MonBrightnessDown" = { action = "spawn dms ipc call brightness decrement 5", allow_when_locked = true }
 
 # Focus and movement
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
+"Mod+H" = "window-focus-or-output-left"
+"Mod+J" = "window-focus-or-output-down"
+"Mod+K" = "window-focus-or-output-up"
+"Mod+L" = "window-focus-or-output-right"
 "Mod+F1" = "window-focus-next"
 
 # Window state and layout
