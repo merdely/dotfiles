@@ -5,12 +5,12 @@ enabled = false
 
 [output.HDMI-A-1]
 focus_at_startup = true
-position = [0, 500]
+position = [0, 260]
 # mode = "3400x1400@100"
 # scale = 0.75
 
 [output.DP-1]
-position = [3400,0]
+position = [3440,0]
 transform = "90"
 
 # [output.HDMI-A-1]
