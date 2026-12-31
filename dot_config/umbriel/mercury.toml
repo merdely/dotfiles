@@ -8,6 +8,10 @@ focus_at_startup = true
 # mode = "3400x1400@100"
 # scale = 0.75
 
+[output.DP-1]
+position = [3400,0]
+transform = 90
+
 # [output.HDMI-A-1]
 # mode="1920x1080"
 # position = [1920, 0]
