@@ -55,3 +55,9 @@
 
   [package.vcheck.host.venus]
     post_upgrade = "sudo launchctl kickstart -k system/com.erdelynet.vcheck"
+
+[package.vcheck_check]
+  repo = "merdely/vcheck_check"
+  type = "tar"
+  default_hosts = ["earth"]
+
