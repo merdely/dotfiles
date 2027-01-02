@@ -7,6 +7,10 @@
   repo = "grafana/alloy"
   post_upgrade = "systemctl restart alloy.service"
 
+  [package.alloy.host.tarvos]
+    pre_upgrade = "rw"
+    post_upgrade = "systemctl restart alloy.service ; rc=$? ; ro || rc=$? ; exit $rc"
+
 [package.atuin]
   repo = "atuinsh/atuin"
   type = "tar"
@@ -36,7 +40,6 @@
   post_upgrade = "systemctl restart vcheck-web.service vcheck-docker.service"
 
   [package.vcheck.host.saturn]
-    pre_upgrade = "rw"
     post_upgrade = "systemctl restart vcheck-web.service"
 
   [package.vcheck.host.tarvos]
@@ -45,8 +48,3 @@
 
   [package.vcheck.host.venus]
     post_upgrade = "sudo launchctl kickstart -k system/com.erdelynet.vcheck"
-
-  [package.vcheck.host.tarvos]
-    pre_upgrade = "rw"
-    post_upgrade = "systemctl restart alloy.service ; rc=$? ; ro || rc=$? ; exit $rc"
-
