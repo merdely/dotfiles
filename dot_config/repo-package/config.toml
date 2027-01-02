@@ -59,5 +59,6 @@
 [package.vcheck_check]
   repo = "merdely/vcheck_check"
   type = "tar"
+  dest = "/srv/docker/naemon/conf.d/checks"
   default_hosts = ["earth"]
 
