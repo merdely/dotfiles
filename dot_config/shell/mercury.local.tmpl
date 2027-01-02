@@ -66,10 +66,8 @@ alias arcane=arcane-cli
 eval "$(arcane-cli completion zsh)"
 
 # To update atuin and chezmoi on other systems
-alias a_upg='repo-package --host earth,jupiter,tarvos,io,saturn,ceres,pluto --upgrade atuin'
-# shellcheck disable=2154
-alias a_rs='for h in earth jupiter tarvos saturn ceres pluto sedna; do ssh "$h" "~/.local/bin/atuin daemon restart"; done'
-alias c_upg='repo-package --host earth,jupiter,tarvos,saturn,ceres,pluto,sedna --upgrade chezmoi'
+alias a_upg='repo-package --host earth,jupiter,tarvos,saturn,ceres,pluto,sedna atuin'
+alias c_upg='repo-package --host earth,jupiter,tarvos,saturn,ceres,pluto,sedna chezmoi'
 # shellcheck disable=2154
 alias pipx_upgrade='for f in mercury earth jupiter io pluto ceres; do echo "$f"; ssh root@"$f" pipx upgrade-all --global --include-injected; done'
 
