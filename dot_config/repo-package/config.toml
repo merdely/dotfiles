@@ -1,0 +1,42 @@
+[package.repo-package]
+repo = "merdely/repo-package"
+type = "tar"
+user = true
+
+[package.age]
+repo = "FiloSottile/age"
+type = "tar"
+bin = ["age", "age-keygen", "age-inspect", "age-plugin-pq"]
+
+[package.chezmoi]
+repo = "twpayne/chezmoi"
+user = true
+
+[package.atuin]
+repo = "atuinsh/atuin"
+type = "tar"
+post_upgrade = "atuin daemon restart"
+post_upgrade_user = "mike"
+
+[package.atuin.host.tarvos]
+post_upgrade = "atuin daemon restart ; rc=$? ; ~/.local/bin/sync_home || rc=$? ; exit $?"
+
+[package.vcheck]
+repo = "merdely/vcheck"
+type = "tar"
+post_upgrade = "systemctl restart vcheck-web.service vcheck-docker.service"
+
+[package.vcheck.host.tarvos]
+pre_upgrade = "rw"
+post_upgrade = "systemctl restart vcheck-web.service ; rc=$? ; ro || rc=$? ; exit $rc"
+
+[package.vcheck.host.venus]
+post_upgrade = "sudo launchctl kickstart -k system/com.erdelynet.vcheck"
+
+[package.alloy]
+repo = "grafana/alloy"
+
+[package.restic]
+repo = "restic/restic"
+type = "executable"
+version_args = "version"
