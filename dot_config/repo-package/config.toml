@@ -2,10 +2,12 @@
   repo = "FiloSottile/age"
   type = "tar"
   bin = ["age", "age-keygen", "age-inspect", "age-plugin-pq"]
+  default_hosts = ["earth"]
 
 [package.alloy]
   repo = "grafana/alloy"
   post_upgrade = "systemctl restart alloy.service"
+  default_hosts = ["earth", "jupiter", "tarvos", "saturn"]
 
   [package.alloy.host.tarvos]
     pre_upgrade = "rw"
@@ -16,6 +18,7 @@
   type = "tar"
   post_upgrade = "atuin daemon restart"
   post_upgrade_user = "mike"
+  default_hosts = ["earth", "jupiter", "saturn", "tarvos", "pluto", "ceres", "sedna"]
 
   [package.atuin.host.tarvos]
     post_upgrade = "atuin daemon restart ; rc=$? ; ~/.local/bin/sync_home || rc=$? ; exit $?"
@@ -23,21 +26,25 @@
 [package.chezmoi]
   repo = "twpayne/chezmoi"
   user = true
+  default_hosts = ["earth", "jupiter", "saturn", "tarvos", "pluto", "ceres", "sedna"]
 
 [package.repo-package]
   repo = "merdely/repo-package"
   type = "tar"
   user = true
+  default_hosts = ["mercury", "earth"]
 
 [package.restic]
   repo = "restic/restic"
   type = "executable"
   version_args = "version"
+  default_hosts = ["earth"]
 
 [package.vcheck]
   repo = "merdely/vcheck"
   type = "tar"
   post_upgrade = "systemctl restart vcheck-web.service vcheck-docker.service"
+  default_hosts = ["mercury", "earth", "jupiter", "tarvos", "saturn", "venus", "pluto", "ceres"]
 
   [package.vcheck.host.saturn]
     post_upgrade = "systemctl restart vcheck-web.service"
